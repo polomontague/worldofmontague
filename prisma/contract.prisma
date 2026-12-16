@@ -6,6 +6,20 @@ model User {
 	last_name VarChar(60)
 	email VarChar(70) @unique
 	password VarChar(255)
-
 	@@map("users")
+}
+
+model Brands {
+	id Int @id @default(autoincrement())
+	name VarChar(30)
+	url VarChar(200)
+	@@map("brands")
+}
+
+model Products {
+	id Int @id @default(autoincrement())
+	brand_id Int 
+	brand Brands @relation(fields: [brand_id], references: [id])
+	name VarChar(200)
+	@@map("products")
 }
