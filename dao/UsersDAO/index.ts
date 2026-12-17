@@ -1,35 +1,41 @@
 import { User } from "@/types/User"
-import { userBaseQuery } from "./userBaseQuery"
+import { usersBaseQuery } from "./usersBaseQuery"
 import { assembleUser } from "./assembleUser"
 import { db } from "@/prisma/db"
+import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 
-type CreateUserData = Omit<User, "id"> & {
+type UserData = Omit<User, "id"> & {
     email: string,
     password: string
 }
 
 type GetUsersOptions = {
-    email?: string
+    search?: string,
+    email?: string,
+    limit?: number,
+    offset?: number
 }
 
+type NameData = User["name"]
+
 export const UsersDAO = {
-    createUser: async (data: CreateUserData): Promise<User> => {
-        const result = await userBaseQuery().create({
-            first_name: data.name.first,
-            last_name: data.name.last,
-            email: data.email,
-            password: data.password
+    createUser: async ({ name: { first, last }, email, password }: UserData): Promise<User> => {
+        const result = await usersBaseQuery().create({
+            first_name: first,
+            last_name: last,
+            email,
+            password
         })
         return assembleUser(result)
     },
-    getUsers: async (options: GetUsersOptions): Promise<User[]> => {
-        const results = await userBaseQuery().where({
-            email: options.email
-        }).all()
+    getUsers: async ({ search, email, limit = 100, offset = 0 }: GetUsersOptions): Promise<User[]> => {
+        const results = await usersBaseQuery().using.search(websearchToTsquery(search ?? "")).where({
+            email
+        }).limit(limit).offset(offset).all()
         return results.map(result => assembleUser(result))
     },
     getUserById: async (userId: number): Promise<User | undefined> => {
-        const result = await userBaseQuery().where({
+        const result = await usersBaseQuery().where({
             id: userId
         }).first()
         return result ? assembleUser(result) : undefined
@@ -38,7 +44,35 @@ export const UsersDAO = {
         const result = await db.orm.public.User.select("password").where({
             id: userId
         }).first()
-        if (!result) return undefined
-        return result.password
+        return result ? result.password : undefined
+    },
+    updateName: async (userId:  number, { first, last }: NameData): Promise<User["name"] | undefined> => {
+        const result = await db.orm.public.User.select("first_name", "last_name").where({
+            id: userId
+        }).update({
+            first_name: first,
+            last_name: last
+        })
+        return result ? {
+            first: result.first_name,
+            last: result.last_name
+        } : undefined
+    },
+    updateEmail: async (userId: number, email: string): Promise<string | undefined> => {
+        const result = await db.orm.public.User.select("email").where({
+            id: userId
+        }).update({ email })
+        return result ? result.email : undefined
+    },
+    updatePassword: async (userId: number, password: string): Promise<void> => {
+        await db.orm.public.User.where({
+            id: userId
+        }).update({ password })
+    },
+    deleteUser: async (userId: number, data: NameData): Promise<User | undefined> => {
+        const result = await usersBaseQuery().where({
+            id: userId
+        }).delete()
+        return result ? assembleUser(result) : undefined
     }
 }

@@ -1,5 +1,5 @@
 import { User } from "@/types/User"
-import { UserResult } from "./userBaseQuery"
+import { UserResult } from "./usersBaseQuery"
 
 export const assembleUser = (result: UserResult): User => {
     return {

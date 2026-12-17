@@ -374,7 +374,29 @@
                 }
               },
               "foreignKeys": [],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "first_name",
+                    "last_name"
+                  ],
+                  "name": "search_7be3c2cb",
+                  "options": {
+                    "language": "english",
+                    "weightGroups": [
+                      [
+                        "first_name"
+                      ],
+                      [
+                        "last_name"
+                      ]
+                    ]
+                  },
+                  "prefix": "search",
+                  "type": "fullText",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -394,7 +416,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "31f7a3f9982e152291e592cd4626757cd7fd9a49fb8caa49ea861c75a5e2467f"
+    "storageHash": "616ada63234943aa7a9998a7d027bdb51ed3fbaff98978642a093eef21372e20"
   },
   "capabilities": {
     "postgres": {
