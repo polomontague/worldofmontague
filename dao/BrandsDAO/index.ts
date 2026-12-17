@@ -1,0 +1,41 @@
+import { Brand } from "@/types/Brand"
+import { brandsBaseQuery } from "./brandsBaseQuery"
+import { assembleBrand } from "./assembleBrand"
+import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
+
+type BrandData = Omit<Brand, "id">
+
+type GetBrandsOptions = {
+    search?: string,
+    limit?: number,
+    offset?: number
+}
+
+export const BrandsDAO = {
+    createBrand: async (data: BrandData): Promise<Brand> => {
+        const result = await brandsBaseQuery().create(data)
+        return assembleBrand(result)
+    },
+    getBrandById: async (brandId: number): Promise<Brand | undefined> => {
+        const result = await brandsBaseQuery().where({
+            id: brandId
+        }).first()
+        return result ? assembleBrand(result) : undefined
+    },
+    getBrands: async ({ search, limit = 100, offset = 0 }: GetBrandsOptions): Promise<Brand[]> => {
+        const results = await brandsBaseQuery().using.search(websearchToTsquery(search ?? "")).limit(limit).offset(offset).all()
+        return results.map(assembleBrand)
+    },
+    updateBrand: async (brandId: number, data: BrandData): Promise<Brand | undefined> => {
+        const result = await brandsBaseQuery().where({
+            id: brandId
+        }).update(data)
+        return result ? assembleBrand(result) : undefined
+    },
+    deleteBrand: async (brandId: number): Promise<Brand | undefined> => {
+        const result = await brandsBaseQuery().where({
+            id: brandId
+        }).delete()
+        return result ? assembleBrand(result) : undefined
+    }
+}
