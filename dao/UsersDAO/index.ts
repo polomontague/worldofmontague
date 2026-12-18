@@ -28,10 +28,15 @@ export const UsersDAO = {
         })
         return assembleUser(result)
     },
-    getUsers: async ({ search, email, limit = 100, offset = 0 }: GetUsersOptions): Promise<User[]> => {
-        const results = await usersBaseQuery().using.users_search(websearchToTsquery(search ?? "")).where({
+    getUsers: async ({ search, email, limit, offset }: GetUsersOptions): Promise<User[]> => {
+        const query = usersBaseQuery()
+        if (search) query.using.users_search(websearchToTsquery(search))
+        query.where({
             email
-        }).limit(limit).offset(offset).all()
+        })
+        if (limit) query.limit(limit)
+        if (offset) query.offset(offset)
+        const results = await query.all()
         return results.map(result => assembleUser(result))
     },
     getUserById: async (userId: number): Promise<User | undefined> => {

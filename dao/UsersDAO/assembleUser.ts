@@ -7,6 +7,7 @@ export const assembleUser = (result: UserResult): User => {
         name: {
             first: result.first_name,
             last: result.last_name
-        }
+        },
+        role: result.role
     }
 }

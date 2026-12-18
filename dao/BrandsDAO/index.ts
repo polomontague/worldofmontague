@@ -23,7 +23,9 @@ export const BrandsDAO = {
         return result ? assembleBrand(result) : undefined
     },
     getBrands: async ({ search, limit = 100, offset = 0 }: GetBrandsOptions): Promise<Brand[]> => {
-        const results = await brandsBaseQuery().using.brands_search(websearchToTsquery(search ?? "")).limit(limit).offset(offset).all()
+        const query = brandsBaseQuery()
+        if (search) query.using.brands_search(websearchToTsquery(search))
+        const results = await query.limit(limit).offset(offset).all()
         return results.map(assembleBrand)
     },
     updateBrand: async (brandId: number, data: BrandData): Promise<Brand | undefined> => {

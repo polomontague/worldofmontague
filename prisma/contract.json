@@ -24,6 +24,21 @@
   "domain": {
     "namespaces": {
       "public": {
+        "enum": {
+          "Role": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "USER",
+                "value": "user"
+              },
+              {
+                "name": "ADMIN",
+                "value": "admin"
+              }
+            ]
+          }
+        },
         "models": {
           "Brands": {
             "fields": {
@@ -290,6 +305,19 @@
                     "length": 255
                   }
                 }
+              },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Role",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
               }
             },
             "relations": {},
@@ -309,6 +337,9 @@
                 },
                 "password": {
                   "column": "password"
+                },
+                "role": {
+                  "column": "role"
                 }
               },
               "namespaceId": "public",
@@ -541,6 +572,13 @@
               "uniques": []
             },
             "users": {
+              "checks": [
+                {
+                  "expression": "\"role\" IN ('user', 'admin')",
+                  "name": "users_role_check_5b6d1a59",
+                  "prefix": "users_role_check"
+                }
+              ],
               "columns": {
                 "email": {
                   "codecId": "sql/varchar@1",
@@ -582,6 +620,21 @@
                   "typeParams": {
                     "length": 255
                   }
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "user"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Role",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 }
               },
               "foreignKeys": [],
@@ -621,13 +674,22 @@
                 }
               ]
             }
+          },
+          "valueSet": {
+            "Role": {
+              "kind": "valueSet",
+              "values": [
+                "user",
+                "admin"
+              ]
+            }
           }
         },
         "id": "public",
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d3386e8eed6f632b92576716ab750000d4e724c4dfa4b3eac629498028d6581d"
+    "storageHash": "24464cb0bd7bfda45967d18a575bad69ab43b37123b1692509c35b62d22d276c"
   },
   "capabilities": {
     "postgres": {
