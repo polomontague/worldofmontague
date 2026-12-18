@@ -1,0 +1,49 @@
+[
+  {
+    "id": "index.products.products_search_139e2a64",
+    "label": "Create index \"products_search_139e2a64\" on \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "products_search_139e2a64",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"products_search_139e2a64\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"products_search_139e2a64\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"products_search_139e2a64\"",
+        "sql": "CREATE INDEX \"products_search_139e2a64\" ON \"public\".\"products\" USING \"gin\" (to_tsvector('english', \"name\"))",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"products_search_139e2a64\" exists on \"products\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_139e2a64\"",
+          "i",
+          "I",
+          "\"public\".\"products\"",
+          "gin"
+        ]
+      }
+    ]
+  }
+]

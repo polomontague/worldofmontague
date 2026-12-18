@@ -29,7 +29,7 @@ export const UsersDAO = {
         return assembleUser(result)
     },
     getUsers: async ({ search, email, limit = 100, offset = 0 }: GetUsersOptions): Promise<User[]> => {
-        const results = await usersBaseQuery().using.search(websearchToTsquery(search ?? "")).where({
+        const results = await usersBaseQuery().using.users_search(websearchToTsquery(search ?? "")).where({
             email
         }).limit(limit).offset(offset).all()
         return results.map(result => assembleUser(result))
@@ -69,7 +69,7 @@ export const UsersDAO = {
             id: userId
         }).update({ password })
     },
-    deleteUser: async (userId: number, data: NameData): Promise<User | undefined> => {
+    deleteUser: async (userId: number): Promise<User | undefined> => {
         const result = await usersBaseQuery().where({
             id: userId
         }).delete()

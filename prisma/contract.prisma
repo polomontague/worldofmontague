@@ -7,7 +7,7 @@ model User {
 	email VarChar(70) @unique
 	password VarChar(255)
 	@@map("users")
-	@@fullTextIndex([first_name, last_name], name: "search")
+	@@fullTextIndex([first_name, last_name], name: "users_search")
 }
 
 model Brands {
@@ -15,7 +15,7 @@ model Brands {
 	name VarChar(30)
 	url VarChar(200)
 	@@map("brands")
-	@@fullTextIndex([name], name: "search")
+	@@fullTextIndex([name], name: "brands_search")
 }
 
 model Products {
@@ -23,5 +23,18 @@ model Products {
 	brand_id Int 
 	brand Brands @relation(fields: [brand_id], references: [id])
 	name VarChar(200)
+	images ProductImages[]
+	url VarChar(200)
 	@@map("products")
+	@@fullTextIndex([name], name: "products_search")
+}
+
+model ProductImages {
+	id Int @id @default(autoincrement())
+	product_id Int
+	product Products @relation(fields: [product_id], references: [id])
+	width Int
+	height Int
+	url VarChar(200)
+	@@map("product_images")
 }

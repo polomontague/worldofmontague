@@ -1,0 +1,140 @@
+[
+  {
+    "id": "index.public.brands.search_139e2a64.rename",
+    "label": "Rename index \"search_139e2a64\" to \"brands_search_139e2a64\" on \"brands\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "brands_search_139e2a64",
+        "table": "brands"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"search_139e2a64\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"search_139e2a64\""
+        }
+      },
+      {
+        "description": "ensure index \"brands_search_139e2a64\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"brands_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"brands_search_139e2a64\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"search_139e2a64\" to \"brands_search_139e2a64\"",
+        "sql": "ALTER INDEX \"public\".\"search_139e2a64\" RENAME TO \"brands_search_139e2a64\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"brands_search_139e2a64\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"brands_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"brands_search_139e2a64\""
+        }
+      },
+      {
+        "description": "verify index \"search_139e2a64\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"search_139e2a64\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.users.search_7be3c2cb.rename",
+    "label": "Rename index \"search_7be3c2cb\" to \"users_search_7be3c2cb\" on \"users\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "users_search_7be3c2cb",
+        "table": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"search_7be3c2cb\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"search_7be3c2cb\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"search_7be3c2cb\""
+        }
+      },
+      {
+        "description": "ensure index \"users_search_7be3c2cb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users_search_7be3c2cb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"users_search_7be3c2cb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"search_7be3c2cb\" to \"users_search_7be3c2cb\"",
+        "sql": "ALTER INDEX \"public\".\"search_7be3c2cb\" RENAME TO \"users_search_7be3c2cb\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"users_search_7be3c2cb\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users_search_7be3c2cb\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"users_search_7be3c2cb\""
+        }
+      },
+      {
+        "description": "verify index \"search_7be3c2cb\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"search_7be3c2cb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"search_7be3c2cb\""
+        }
+      }
+    ]
+  }
+]
