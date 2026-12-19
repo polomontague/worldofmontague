@@ -9,18 +9,18 @@ import { JWT } from "@/constants/jwt"
 
 export const POST = async (req: NextRequest) => {
     try {
-        const body = await Request.body(req, AuthSchemas.register.body)
-        const users = await UsersDAO.getUsers({ email: body.email })
+        const { name, email, password } = await Request.body(req, AuthSchemas.register.body)
+        const users = await UsersDAO.getUsers({ email })
         if (users.length) throw new HttpError(Response.emailTaken()) // Validate that email is not already in database
 
-        const hashedPassword = await Auth.hashPassword(body.password)
+        const hashedPassword = await Auth.hashPassword(password)
         const user = await UsersDAO.createUser({
-            name: body.name,
-            email: body.email,
+            name,
+            email,
             password: hashedPassword
         })
         const expires = JWT.login_expires
-        const token = await Auth.signToken(user, expires)
+        const token = Auth.signToken(user, expires)
 
         return Response.created({
             user,
