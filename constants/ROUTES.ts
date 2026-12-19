@@ -1,6 +1,6 @@
 export const ROUTES = {
-    AUTH: {
-        LOGIN: "/login",
-        REGISTER: "/join"
+    auth: {
+        login: "/login",
+        register: "/join"
     }
 }

@@ -10,7 +10,7 @@ import { Validation } from "@/lib/Validation"
 import { Alert } from "../core/Alert"
 import { API } from "@/lib/API"
 import { User } from "@/types/User"
-import { API_ROUTES } from "@/constants/API_ROUTES"
+import { API_ROUTES } from "@/constants/api-routes"
 import { UserContext } from "@/contexts/UserContext"
 import { useCookies } from "react-cookie"
 
@@ -43,7 +43,7 @@ export const RegisterForm = () => {
     const handleSubmit = () => {
         setLoading(true)
         API.post<{ user: User, token: string, type: string, expires: number }>({
-            endpoint: API_ROUTES.AUTH.REGISTER,
+            endpoint: API_ROUTES.auth.register,
             body: {
                 name: {
                     first: firstName,

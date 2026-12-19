@@ -1,7 +1,7 @@
 "use client"
 import { UserContext } from "@/contexts/UserContext"
 import { useCookies } from "react-cookie"
-import { API_ROUTES } from "@/constants/API_ROUTES"
+import { API_ROUTES } from "@/constants/api-routes"
 import { useEffect, useState, ReactNode } from "react"
 import { User } from "@/types/User"
 import { API } from "@/lib/API"
@@ -17,7 +17,7 @@ export const UserProvider = (props: UserProviderProps) => {
     useEffect(() => {
         if (cookies.token) {
             API.get<{ user: User }>({
-                endpoint: API_ROUTES.AUTH.ME,
+                endpoint: API_ROUTES.auth.me,
                 authorize: true
             }).then(body => {
                 if (body.success) {

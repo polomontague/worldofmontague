@@ -5,7 +5,7 @@ import { NextRequest } from "next/server"
 import { HttpError } from "@/lib/HttpError"
 import { loginBodySchema } from "@/schemas/auth"
 import { UsersDAO } from "@/dao/UsersDAO"
-import { JWT } from "@/constants/JWT"
+import { JWT } from "@/constants/jwt"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -16,7 +16,7 @@ export const POST = async (req: NextRequest) => {
         const password = (await UsersDAO.getPasswordByUserId(user.id))!
         if (!await Auth.comparePasswords({ raw: body.password, hashed: password })) throw new HttpError(Response.incorrectCredentials())
         
-        const expires = JWT.LOGIN_EXPIRES
+        const expires = JWT.login_expires
         const token = Auth.signToken(user, expires)
 
         return Response.ok({

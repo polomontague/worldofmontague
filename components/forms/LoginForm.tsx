@@ -6,7 +6,7 @@ import { PasswordInput } from "@/components/core/PasswordInput"
 import { FieldFrame } from "@/components/core/FieldFrame"
 import { Button } from "@/components/core/Button"
 import { Validation } from "@/lib/Validation"
-import { API_ROUTES } from "@/constants/API_ROUTES"
+import { API_ROUTES } from "@/constants/api-routes"
 import { Alert } from "../core/Alert"
 import { useCookies } from "react-cookie"
 import { UserContext } from "@/contexts/UserContext"
@@ -36,7 +36,7 @@ export const LoginForm = () => {
     const handleSubmit = () => {
         setLoading(true)
         API.post<{ user: User, token: string, type: string, expires: number }>({
-            endpoint: API_ROUTES.AUTH.LOGIN,
+            endpoint: API_ROUTES.auth.login,
             body: {
                 email,
                 password

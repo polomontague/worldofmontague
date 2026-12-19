@@ -5,7 +5,7 @@ import { Response } from "@/lib/Response"
 import { registerBodySchema } from "@/schemas/auth"
 import { NextRequest } from "next/server"
 import { Auth } from "@/lib/Auth"
-import { JWT } from "@/constants/JWT"
+import { JWT } from "@/constants/jwt"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -19,7 +19,7 @@ export const POST = async (req: NextRequest) => {
             email: body.email,
             password: hashedPassword
         })
-        const expires = JWT.LOGIN_EXPIRES
+        const expires = JWT.login_expires
         const token = await Auth.signToken(user, expires)
 
         return Response.ok({
