@@ -1,8 +1,8 @@
 // use prisma-8
 
 enum Role {
-	USER = "user"
-	ADMIN = "admin"
+	user = "user"
+	admin = "admin"
 	@@type("pg/text@1")
 }
 
@@ -12,7 +12,7 @@ model User {
 	last_name VarChar(60)
 	email VarChar(70) @unique
 	password VarChar(255)
-	role Role @default(USER)
+	role Role @default(user)
 	@@map("users")
 	@@fullTextIndex([first_name, last_name], name: "users_search")
 }

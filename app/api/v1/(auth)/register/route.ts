@@ -2,14 +2,14 @@ import { UsersDAO } from "@/dao/UsersDAO"
 import { HttpError } from "@/lib/HttpError"
 import { Request } from "@/lib/Request"
 import { Response } from "@/lib/Response"
-import { registerBodySchema } from "@/schemas/auth"
+import { AuthSchemas } from "@/schemas/auth"
 import { NextRequest } from "next/server"
 import { Auth } from "@/lib/Auth"
 import { JWT } from "@/constants/jwt"
 
 export const POST = async (req: NextRequest) => {
     try {
-        const body = await Request.body(req, registerBodySchema)
+        const body = await Request.body(req, AuthSchemas.register.body)
         const users = await UsersDAO.getUsers({ email: body.email })
         if (users.length) throw new HttpError(Response.emailTaken()) // Validate that email is not already in database
 

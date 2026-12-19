@@ -2,15 +2,16 @@ import { UsersDAO } from "@/dao/UsersDAO"
 import { Auth } from "@/lib/Auth"
 import { NextRequest } from "next/server"
 import { Request } from "@/lib/Request"
-import { usersQuerySchema } from "@/schemas/users"
+import { UserSchemas } from "@/schemas/users"
 import { Response } from "@/lib/Response"
 import { HttpError } from "@/lib/HttpError"
+import { ROLES } from "@/constants/roles"
 
 export const GET = async (req: NextRequest) => {
     try {
-        const query = Request.query(req, usersQuerySchema)
+        const query = Request.query(req, UserSchemas.users.query)
         const user = await Auth.authenticate(req)
-        if (user.role !== "admin") return Response.forbidden()
+        if (user.role !== ROLES.admin) return Response.forbidden()
 
         const users = await UsersDAO.getUsers({
             search: query.search,

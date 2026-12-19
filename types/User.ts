@@ -1,4 +1,4 @@
-import { db } from "@/prisma/db"
+import type { Models } from "@/prisma/contract.d"
 
 export type User = {
     id: number,
@@ -9,4 +9,4 @@ export type User = {
     role: Role
 }
 
-export type Role = "user" | "admin"
+export type Role = Models.public_User["role"]

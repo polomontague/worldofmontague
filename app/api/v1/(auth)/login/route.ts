@@ -3,13 +3,13 @@ import { Response } from "@/lib/Response"
 import { Auth } from "@/lib/Auth"
 import { NextRequest } from "next/server"
 import { HttpError } from "@/lib/HttpError"
-import { loginBodySchema } from "@/schemas/auth"
+import { AuthSchemas } from "@/schemas/auth"
 import { UsersDAO } from "@/dao/UsersDAO"
 import { JWT } from "@/constants/jwt"
 
 export const POST = async (req: NextRequest) => {
     try {
-        const body = await Request.body(req, loginBodySchema)
+        const body = await Request.body(req, AuthSchemas.login.body)
         const users = await UsersDAO.getUsers({ email: body.email })
         const user = users.length ? users[0] : undefined
         if (!user) throw new HttpError(Response.incorrectCredentials())

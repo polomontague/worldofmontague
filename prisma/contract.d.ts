@@ -865,15 +865,15 @@ type ContractBase = Omit<
           readonly Role: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
-              { readonly name: 'USER'; readonly value: 'user' },
-              { readonly name: 'ADMIN'; readonly value: 'admin' },
+              { readonly name: 'user'; readonly value: 'user' },
+              { readonly name: 'admin'; readonly value: 'admin' },
             ];
           };
         };
         readonly enumMemberTypes?: {
           readonly Role: readonly [
-            { readonly name: 'USER'; readonly value: 'user' },
-            { readonly name: 'ADMIN'; readonly value: 'admin' },
+            { readonly name: 'user'; readonly value: 'user' },
+            { readonly name: 'admin'; readonly value: 'admin' },
           ];
         };
       };

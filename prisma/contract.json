@@ -29,11 +29,11 @@
             "codecId": "pg/text@1",
             "members": [
               {
-                "name": "USER",
+                "name": "user",
                 "value": "user"
               },
               {
-                "name": "ADMIN",
+                "name": "admin",
                 "value": "admin"
               }
             ]
