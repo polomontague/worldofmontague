@@ -22,7 +22,7 @@ export const POST = async (req: NextRequest) => {
         const expires = JWT.login_expires
         const token = await Auth.signToken(user, expires)
 
-        return Response.ok({
+        return Response.created({
             user,
             token,
             type: "JWT",

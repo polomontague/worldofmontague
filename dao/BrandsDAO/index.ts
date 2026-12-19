@@ -7,6 +7,7 @@ type BrandData = Omit<Brand, "id">
 
 type GetBrandsOptions = {
     search?: string,
+    url?: string,
     limit?: number,
     offset?: number
 }
@@ -22,10 +23,13 @@ export const BrandsDAO = {
         }).first()
         return result ? assembleBrand(result) : undefined
     },
-    getBrands: async ({ search, limit = 100, offset = 0 }: GetBrandsOptions): Promise<Brand[]> => {
-        const query = brandsBaseQuery()
-        if (search) query.using.brands_search(websearchToTsquery(search))
-        const results = await query.limit(limit).offset(offset).all()
+    getBrands: async ({ search, url, limit, offset }: GetBrandsOptions): Promise<Brand[]> => {
+        let query = brandsBaseQuery()
+        if (search) query = query.using.brands_search(websearchToTsquery(search))
+        if (url) query = query.where({ url })
+        if (limit) query = query.limit(limit)
+        if (offset) query = query.offset(offset)
+        const results = await query.all()
         return results.map(assembleBrand)
     },
     updateBrand: async (brandId: number, data: BrandData): Promise<Brand | undefined> => {

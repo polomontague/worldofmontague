@@ -14,5 +14,9 @@ export const Validation = {
         if (!/[0-9]/.test(value)) return false
         // All criteria met
         return true
+    },
+    url: (value: string) => {
+        const regex = /^(https?:\/\/)(localhost(:\d{1,5})?|([\w-]+\.)+[\w-]{2,})(\/[^\s]*)?$/i
+        return regex.test(value)
     }
 }

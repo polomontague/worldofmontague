@@ -1,0 +1,19 @@
+import z from "zod"
+import { PAGINATION } from "@/constants/pagination"
+import { Validation } from "@/lib/Validation"
+
+export const BrandSchemas = {
+    brand: {
+        body: z.object({
+            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
+            url: z.string("url must be a string").trim().refine(value => Validation.url(value), "url must be a valid url")
+        })
+    },
+    brands: {
+        query: z.object({
+            search: z.preprocess(value => value || undefined, z.string().trim().min(1, "search must be 1 or more characters").optional()),
+            results: z.preprocess(value => value || undefined, z.coerce.number("results must be a number").min(1, "results must be 1 or greater").max(PAGINATION.results.max, "results must be less than or equal to 1000").default(PAGINATION.results.default)),
+            page: z.preprocess(value => value || undefined, z.coerce.number("page must be a number").min(1, "page must be 1 or greater").default(1))
+        })
+    }
+}
