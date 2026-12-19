@@ -17,7 +17,7 @@ export const GET = async (req: NextRequest) => {
             search: query.search,
             email: query.email,
             limit: query.results,
-            offset: query.page ? query.page * query.results : undefined
+            offset: query.page ? (query.page - 1) * query.results : undefined
         })
 
         return Response.ok({ users })
