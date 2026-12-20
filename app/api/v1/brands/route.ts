@@ -35,7 +35,7 @@ export const GET = async (req: NextRequest) => {
         const brands = await BrandsDAO.getBrands({
             search,
             limit: results,
-            offset: page ? (page - 1) * results : undefined
+            offset: (page - 1) * results
         })
 
         return Response.ok({ brands })

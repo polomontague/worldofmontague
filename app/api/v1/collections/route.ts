@@ -27,3 +27,19 @@ export const POST = async (req: NextRequest) => {
     }
 }
 
+export const GET = async (req: NextRequest) => {
+    try {
+        const { search, results, page } = Request.query(req, CollectionSchemas.collections.query)
+
+        const collections = await CollectionsDAO.getCollections({
+            search,
+            limit: results,
+            offset: (page - 1) * results
+        })
+
+        return Response.ok({ collections })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}

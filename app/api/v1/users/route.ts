@@ -11,13 +11,12 @@ export const GET = async (req: NextRequest) => {
     try {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
-        const query = Request.query(req, UserSchemas.users.query)
+        const { search, results, page } = Request.query(req, UserSchemas.users.query)
 
         const users = await UsersDAO.getUsers({
-            search: query.search,
-            email: query.email,
-            limit: query.results,
-            offset: query.page ? (query.page - 1) * query.results : undefined
+            search,
+            limit: results,
+            offset: (page - 1) * results
         })
 
         return Response.ok({ users })
