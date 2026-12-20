@@ -1,7 +1,7 @@
 import "./globals.css"
 import type { Metadata } from "next"
 import { NavigationFrame } from "../components/NavigationFrame"
-import { StyledComponentsRegistry } from "../lib/StyledComponentsRegistry"
+import { StyledComponentsRegistry } from "../components/StyledComponentsRegistry"
 import { UserProvider } from "@/providers/UserProvider"
 import { CookiesProvider } from "@/providers/CookiesProvider"
 
