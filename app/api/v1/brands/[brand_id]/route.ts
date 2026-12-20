@@ -45,5 +45,24 @@ export const PUT = async (req: NextRequest, props: {
     } catch (err) {
         if (err instanceof HttpError) return err.response
         return Response.internalServerError()
+        
+    }
+}
+
+export const DELETE = async (req: NextRequest, props: {
+    params: Promise<{ brand_id: string }>
+}) => {
+    try {
+        const user = await Auth.authenticate(req)
+        if (user.role !== ROLES.admin) return Response.forbidden()
+        const { brand_id } = await Request.params(props, BrandSchemas.brand.params)
+        
+        const brand = await BrandsDAO.deleteBrand(brand_id)
+        if (!brand) return Response.notFound()
+
+        return Response.ok({ brand })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
     }
 }
