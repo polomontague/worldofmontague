@@ -7,6 +7,7 @@ type CollectionData = Omit<Collection, "id">
 
 type GetCollectionsOptions = {
     search?: string,
+    name?: string,
     limit?: number,
     offset?: number
 }
@@ -24,9 +25,10 @@ export const CollectionsDAO = {
         }).first()
         return result ? assembleCollection(result) : undefined
     },
-    getCollections: async ({ search, limit, offset }: GetCollectionsOptions): Promise<Collection[]> => {
+    getCollections: async ({ search, name, limit, offset }: GetCollectionsOptions): Promise<Collection[]> => {
         let query = collectionsBaseQuery()
         if (search) query = query.using.collections_search(websearchToTsquery(search))
+        if (name) query = query.where({ name })
         if (limit) query = query.limit(limit)
         if (offset) query = query.offset(offset)
         const results = await query.all()
