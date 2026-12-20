@@ -1,0 +1,300 @@
+[
+  {
+    "id": "table.collections",
+    "label": "Create table \"collections\"",
+    "summary": "Creates table \"collections\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "collections"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"collections\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"collections\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"collections\"",
+        "sql": "CREATE TABLE \"public\".\"collections\" (\n  \"id\" SERIAL NOT NULL,\n  \"name\" character varying(200) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"collections\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"collections\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"collections\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.collections_products",
+    "label": "Create table \"collections_products\"",
+    "summary": "Creates table \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"collections_products\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"collections_products\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"collections_products\"",
+        "sql": "CREATE TABLE \"public\".\"collections_products\" (\n  \"collection_id\" int4 NOT NULL,\n  \"product_id\" int4 NOT NULL,\n  PRIMARY KEY (\"product_id\", \"collection_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"collections_products\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"collections_products\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.collections_products.collections_products_collection_id_idx_2151ded8",
+    "label": "Create index \"collections_products_collection_id_idx_2151ded8\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "collections_products_collection_id_idx_2151ded8",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"collections_products_collection_id_idx_2151ded8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_collection_id_idx_2151ded8\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"collections_products_collection_id_idx_2151ded8\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"collections_products_collection_id_idx_2151ded8\"",
+        "sql": "CREATE INDEX \"collections_products_collection_id_idx_2151ded8\" ON \"public\".\"collections_products\" (\"collection_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"collections_products_collection_id_idx_2151ded8\" exists on \"collections_products\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_collection_id_idx_2151ded8\"",
+          "i",
+          "I",
+          "\"public\".\"collections_products\"",
+          "btree",
+          "[\"collection_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.collections_products.collections_products_product_id_idx_22a2b7d2",
+    "label": "Create index \"collections_products_product_id_idx_22a2b7d2\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "collections_products_product_id_idx_22a2b7d2",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"collections_products_product_id_idx_22a2b7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_product_id_idx_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"collections_products_product_id_idx_22a2b7d2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"collections_products_product_id_idx_22a2b7d2\"",
+        "sql": "CREATE INDEX \"collections_products_product_id_idx_22a2b7d2\" ON \"public\".\"collections_products\" (\"product_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"collections_products_product_id_idx_22a2b7d2\" exists on \"collections_products\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_product_id_idx_22a2b7d2\"",
+          "i",
+          "I",
+          "\"public\".\"collections_products\"",
+          "btree",
+          "[\"product_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.collections_products.collections_products_product_id_fkey",
+    "label": "Add foreign key \"collections_products_product_id_fkey\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "collections_products_product_id_fkey",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"collections_products_product_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "collections_products_product_id_fkey",
+          "public",
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"collections_products_product_id_fkey\" on \"collections_products\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"collections_products_product_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"collections_products\"\nADD CONSTRAINT \"collections_products_product_id_fkey\"\nFOREIGN KEY (\"product_id\")\nREFERENCES \"public\".\"products\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"collections_products_product_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "collections_products_product_id_fkey",
+          "public",
+          "\"public\".\"collections_products\"",
+          "f",
+          "[\"product_id\"]",
+          "\"public\".\"products\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.collections_products.collections_products_collection_id_fkey",
+    "label": "Add foreign key \"collections_products_collection_id_fkey\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "collections_products_collection_id_fkey",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"collections_products_collection_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"collections_products_collection_id_fkey\" on \"collections_products\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"collections_products_collection_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"collections_products\"\nADD CONSTRAINT \"collections_products_collection_id_fkey\"\nFOREIGN KEY (\"collection_id\")\nREFERENCES \"public\".\"collections\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"collections_products_collection_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\"",
+          "f",
+          "[\"collection_id\"]",
+          "\"public\".\"collections\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

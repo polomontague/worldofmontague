@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'24464cb0bd7bfda45967d18a575bad69ab43b37123b1692509c35b62d22d276c'>;
+  StorageHashBase<'ebfa5dc9013befa969a47a19572b36eff44b6ab8841e6c7d4a31b1541fac60ab'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -321,6 +321,19 @@ export namespace Models {
     url: FieldOutputTypes['public']['Brands']['url'];
     readonly [RelationKeys]?: never;
   };
+  export type public_Collections = {
+    id: FieldOutputTypes['public']['Collections']['id'];
+    name: FieldOutputTypes['public']['Collections']['name'];
+    products: public_Products[];
+    readonly [RelationKeys]?: 'products';
+  };
+  export type public_CollectionsProducts = {
+    collection_id: FieldOutputTypes['public']['CollectionsProducts']['collection_id'];
+    product_id: FieldOutputTypes['public']['CollectionsProducts']['product_id'];
+    collection: public_Collections;
+    product: public_Products;
+    readonly [RelationKeys]?: 'collection' | 'product';
+  };
   export type public_ProductImages = {
     height: FieldOutputTypes['public']['ProductImages']['height'];
     id: FieldOutputTypes['public']['ProductImages']['id'];
@@ -336,8 +349,9 @@ export namespace Models {
     name: FieldOutputTypes['public']['Products']['name'];
     url: FieldOutputTypes['public']['Products']['url'];
     brand: public_Brands;
+    collections: public_Collections[];
     images: public_ProductImages[];
-    readonly [RelationKeys]?: 'brand' | 'images';
+    readonly [RelationKeys]?: 'brand' | 'collections' | 'images';
   };
   export type public_User = {
     email: FieldOutputTypes['public']['User']['email'];
@@ -353,6 +367,8 @@ export namespace Models {
 export declare const models: {
   public: {
     Brands: Models.public_Brands;
+    Collections: Models.public_Collections;
+    CollectionsProducts: Models.public_CollectionsProducts;
     ProductImages: Models.public_ProductImages;
     Products: Models.public_Products;
     User: Models.public_User;
@@ -420,6 +436,101 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [];
+            };
+            readonly collections: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 200 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'collections_search_139e2a64';
+                  readonly prefix: 'collections_search';
+                  readonly columns: readonly ['name'];
+                  readonly unique: false;
+                  readonly type: 'fullText';
+                  readonly options: {
+                    readonly language: 'english';
+                    readonly weightGroups: readonly [readonly ['name']];
+                  };
+                },
+              ];
+              foreignKeys: readonly [];
+            };
+            readonly collections_products: {
+              columns: {
+                readonly collection_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly product_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['product_id', 'collection_id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'collections_products_collection_id_idx_2151ded8';
+                  readonly prefix: 'collections_products_collection_id_idx';
+                  readonly columns: readonly ['collection_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'collections_products_product_id_idx_22a2b7d2';
+                  readonly prefix: 'collections_products_product_id_idx';
+                  readonly columns: readonly ['product_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'collections_products';
+                    readonly columns: readonly ['product_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'products';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'collections_products';
+                    readonly columns: readonly ['collection_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'collections';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly product_images: {
               columns: {
@@ -642,6 +753,14 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly brands: { readonly namespace: 'public' & NamespaceId; readonly model: 'Brands' };
+    readonly collections: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Collections';
+    };
+    readonly collections_products: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'CollectionsProducts';
+    };
     readonly product_images: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ProductImages';
@@ -684,6 +803,96 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
                 readonly url: { readonly column: 'url' };
+              };
+            };
+          };
+          readonly Collections: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 200 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly products: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Products';
+                };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['collection_id'];
+                };
+                readonly through: {
+                  readonly table: 'collections_products';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['collection_id'];
+                  readonly childColumns: readonly ['product_id'];
+                  readonly targetColumns: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'collections';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+              };
+            };
+          };
+          readonly CollectionsProducts: {
+            readonly fields: {
+              readonly collection_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly product_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly collection: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Collections';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['collection_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly product: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Products';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['product_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'collections_products';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly collection_id: { readonly column: 'collection_id' };
+                readonly product_id: { readonly column: 'product_id' };
               };
             };
           };
@@ -778,6 +987,24 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['brand_id'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly collections: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Collections';
+                };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['product_id'];
+                };
+                readonly through: {
+                  readonly table: 'collections_products';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['product_id'];
+                  readonly childColumns: readonly ['collection_id'];
+                  readonly targetColumns: readonly ['id'];
                 };
               };
               readonly images: {

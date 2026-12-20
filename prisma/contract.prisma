@@ -29,8 +29,9 @@ model Products {
 	id Int @id @default(autoincrement())
 	brand_id Int 
 	brand Brands @relation(fields: [brand_id], references: [id])
-	name VarChar(200)
+	collections Collections[]
 	images ProductImages[]
+	name VarChar(200)
 	url VarChar(200)
 	@@map("products")
 	@@fullTextIndex([name], name: "products_search")
@@ -44,4 +45,21 @@ model ProductImages {
 	height Int
 	url VarChar(200)
 	@@map("product_images")
+}
+
+model Collections {
+	id Int @id @default(autoincrement())
+	products Products[]
+	name VarChar(200)
+	@@map("collections")
+	@@fullTextIndex([name], name: "collections_search")
+}
+
+model CollectionsProducts {
+	@@id([product_id, collection_id])
+	product_id Int
+	product Products @relation(fields: [product_id], references: [id])
+	collection_id Int
+	collection Collections @relation(fields: [collection_id], references: [id])
+	@@map("collections_products")
 }
