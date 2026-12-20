@@ -46,3 +46,21 @@ export const PUT = async (req: NextRequest, props: {
         return Response.internalServerError()
     }
 }
+
+export const DELETE = async (req: NextRequest, props: {
+    params: Promise<{ collection_id: string }>
+}) => {
+    try {
+        const user = await Auth.authenticate(req)
+        if (user.role !== ROLES.admin) return Response.forbidden()
+        const { collection_id } = await Request.params(props, CollectionSchemas.collection.params)
+        
+        const collection = await CollectionsDAO.deleteCollection(collection_id)
+        if (!collection) return Response.notFound()
+
+        return Response.ok({ collection })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}
