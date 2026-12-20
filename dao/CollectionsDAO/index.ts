@@ -40,6 +40,22 @@ export const CollectionsDAO = {
         }).update({ name })
         return result ? assembleCollection(result) : undefined
     },
+    addProducts: async (collectionId: number, productIds: number[]): Promise<Collection | undefined> => {
+        const result = await collectionsBaseQuery().where({
+            id: collectionId
+        }).update({
+            products: (products) => products.connect(productIds.map((id) => ({ id })))
+        })
+        return result ? assembleCollection(result) : undefined
+    },
+    removeProducts: async (collectionId: number, productIds: number[]): Promise<Collection | undefined> => {
+        const result = await collectionsBaseQuery().where({
+            id: collectionId
+        }).update({
+            products: (products) => products.disconnect(productIds.map((id) => ({ id })))
+        })
+        return result ? assembleCollection(result) : undefined
+    },
     deleteCollection: async (collectionId: number): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId

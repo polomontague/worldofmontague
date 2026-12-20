@@ -11,6 +11,8 @@ type ProductData = Omit<Product, "id" | "brand"> & {
 type GetProductsOptions = {
     search?: string,
     brand_id?: number,
+    collection_id?: number,
+    product_ids?: number[],
     limit?: number,
     offset?: number
 }
@@ -31,14 +33,21 @@ export const ProductsDAO = {
         }).first()
         return result ? assembleProduct(result) : undefined
     },
-    getProducts: async ({ search, brand_id, limit = 100, offset = 0 }: GetProductsOptions): Promise<Product[]> => {
-        const query = websearchToTsquery(search ?? "")
-        const results = await productsBaseQuery().where({
-            brand_id
-        }).where((product, { fns, indexes }) => or(
-            fns.fullTextMatches(indexes.products_search, query),
-            product.brand.some((_brand, { fns, indexes }) => fns.fullTextMatches(indexes.brands_search, query))
-        )).orderBy((_product, { fns, indexes }) => fns.fullTextRank(indexes.products_search, query).desc()).limit(limit).offset(offset).all()
+    getProducts: async ({ search, brand_id, collection_id, product_ids, limit, offset }: GetProductsOptions): Promise<Product[]> => {
+        let products = productsBaseQuery()
+        if (brand_id) products = products.where({ brand_id })
+        if (collection_id) products = products.where((product) => product.collections.some((collection) => collection.id.eq(collection_id)))
+        if (product_ids) products = products.where((product) => product.id.in(product_ids))
+        if (search) {
+            const query = websearchToTsquery(search)
+            products = products.where((product, { fns, indexes }) => or(
+                fns.fullTextMatches(indexes.products_search, query),
+                product.brand.some((_brand, { fns, indexes }) => fns.fullTextMatches(indexes.brands_search, query))
+            )).orderBy((_product, { fns, indexes }) => fns.fullTextRank(indexes.products_search, query).desc())
+        }
+        if (limit) products = products.limit(limit)
+        if (offset) products = products.offset(offset)
+        const results = await products.all()
         return results.map(assembleProduct)
     },
     updateProduct: async (productId: number, { name, brand_id, images, url }: ProductData): Promise<Product | undefined> => {
