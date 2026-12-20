@@ -4,6 +4,9 @@ import { Validation } from "@/lib/Validation"
 
 export const BrandSchemas = {
     brand: {
+        params: z.object({
+            brand_id: z.coerce.number("brand_id must be a number").min(1, "brand_id must be 1 or greater")
+        }),
         body: z.object({
             name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
             url: z.string("url must be a string").trim().refine(value => Validation.url(value), "url must be a valid url")
