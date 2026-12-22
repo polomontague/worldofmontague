@@ -43,7 +43,7 @@ export const RegisterForm = () => {
     const handleSubmit = () => {
         setLoading(true)
         API.post<{ user: User, token: string, type: string, expires: number }>({
-            endpoint: API_ROUTES.auth.register,
+            endpoint: API_ROUTES.register,
             body: {
                 name: {
                     first: firstName,

@@ -3,7 +3,7 @@ import { brandsBaseQuery } from "./brandsBaseQuery"
 import { assembleBrand } from "./assembleBrand"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 
-type BrandData = Omit<Brand, "id">
+type BrandData = Omit<Brand, "id" | "slug">
 
 type GetBrandsOptions = {
     search?: string,

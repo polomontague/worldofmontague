@@ -4,7 +4,7 @@ import { Product } from "@/types/Product"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 import { or } from "@prisma/orm-postgres/orm-client"
 
-type ProductData = Omit<Product, "id" | "brand"> & {
+type ProductData = Omit<Product, "id" | "slug" | "brand"> & {
     brand_id: number
 }
 

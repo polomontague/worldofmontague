@@ -3,7 +3,7 @@ import { assembleCollection } from "./assembleCollection"
 import { Collection } from "@/types/Collection"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 
-type CollectionData = Omit<Collection, "id">
+type CollectionData = Omit<Collection, "id" | "slug">
 
 type GetCollectionsOptions = {
     search?: string,

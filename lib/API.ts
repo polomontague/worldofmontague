@@ -2,6 +2,17 @@ import axios from "axios"
 import Cookies from "universal-cookie"
 import { ResponseBody, ErrorResponseBody } from "@/types/ResponseBody"
 
+const cookies = new Cookies()
+
+type Method = "post" | "get" | "put" | "delete"
+type Body = Record<string, any>
+type SendRequestOptions = {
+    method: Method,
+    endpoint: string,
+    body?: Body,
+    authorize?: boolean
+}
+
 export const API = {
     post: async <Data>({ endpoint, body, authorize }: {
         endpoint: string,
@@ -49,23 +60,20 @@ export const API = {
     }
 }
 
-const cookies = new Cookies()
-
-type Method = "post" | "get" | "put" | "delete"
-type Body = Record<string, any>
-type SendRequestOptions = {
-    method: Method,
-    endpoint: string,
-    body?: Body,
-    authorize?: boolean
-}
-
 const sendRequest = async <Data>({ method, endpoint, body, authorize }: SendRequestOptions): Promise<ResponseBody<Data>> => {
     try {
         const query = new URLSearchParams(window.location.search)
         const token = cookies.get("token") || query.get("token")
         if (authorize && !token) {
             window.location.href = "/login"
+            return {
+                success: false,
+                error: {
+                    code: "UNAUTHORIZED",
+                    message: "Unauthorized"
+                },
+                status: 401
+            }
         }
         const url = `${process.env.NEXT_PUBLIC_BASE_URL}${endpoint}`
         const config = {

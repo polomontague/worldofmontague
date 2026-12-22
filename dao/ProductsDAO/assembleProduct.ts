@@ -1,11 +1,13 @@
 import { Product } from "@/types/Product"
 import { ProductResult } from "./productsBaseQuery"
 import { assembleBrand } from "../BrandsDAO/assembleBrand"
+import { Utilities } from "@/lib/Utilities"
 
-export const assembleProduct = (result: ProductResult): Product => ({
-    id: result.id,
-    name: result.name,
-    brand: assembleBrand(result.brand!),
-    images: result.images,
-    url: result.url
+export const assembleProduct = ({ id, name, brand, images, url }: ProductResult): Product => ({
+    id,
+    slug: Utilities.createSlug(name, id),
+    name,
+    brand: assembleBrand(brand!),
+    images,
+    url
 })

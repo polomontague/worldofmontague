@@ -4,7 +4,7 @@ import { assembleUser } from "./assembleUser"
 import { db } from "@/prisma/db"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 
-type UserData = Omit<User, "id" | "role"> & {
+type UserData = Omit<User, "id" | "slug" | "role"> & {
     email: string,
     password: string
 }

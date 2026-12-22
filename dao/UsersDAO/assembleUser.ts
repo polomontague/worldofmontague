@@ -1,13 +1,15 @@
 import { User } from "@/types/User"
 import { UserResult } from "./usersBaseQuery"
+import { Utilities } from "@/lib/Utilities"
 
-export const assembleUser = (result: UserResult): User => {
+export const assembleUser = ({ id, first_name, last_name, role }: UserResult): User => {
     return {
-        id: result.id,
+        id,
+        slug: Utilities.createSlug(`${first_name} ${last_name}`, id),
         name: {
-            first: result.first_name,
-            last: result.last_name
+            first: first_name,
+            last: last_name
         },
-        role: result.role
+        role
     }
 }

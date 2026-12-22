@@ -36,7 +36,7 @@ export const LoginForm = () => {
     const handleSubmit = () => {
         setLoading(true)
         API.post<{ user: User, token: string, type: string, expires: number }>({
-            endpoint: API_ROUTES.auth.login,
+            endpoint: API_ROUTES.login,
             body: {
                 email,
                 password

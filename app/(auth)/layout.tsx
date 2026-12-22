@@ -10,8 +10,8 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
     return (
         <AuthFrame
             links={[
-                { href: ROUTES.auth.login, label: "Login" },
-                { href: ROUTES.auth.register, label: "Join" }
+                { href: ROUTES.login, label: "Login" },
+                { href: ROUTES.register, label: "Join" }
             ]}
         >
             {children}

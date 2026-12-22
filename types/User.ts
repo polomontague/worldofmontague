@@ -2,6 +2,7 @@ import type { Models } from "@/prisma/contract.d"
 
 export type User = {
     id: number,
+    slug: string,
     name: {
         first: string,
         last: string

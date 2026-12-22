@@ -17,7 +17,7 @@ export const UserProvider = (props: UserProviderProps) => {
     useEffect(() => {
         if (cookies.token) {
             API.get<{ user: User }>({
-                endpoint: API_ROUTES.auth.me,
+                endpoint: API_ROUTES.me,
                 authorize: true
             }).then(body => {
                 if (body.success) {
