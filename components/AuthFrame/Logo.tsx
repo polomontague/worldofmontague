@@ -17,9 +17,9 @@ const Background = styled.div`
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-small);
+    gap: var(--small-spacing);
     align-items: center;
-    margin-bottom: var(--spacing-large);
+    margin-bottom: var(--large-spacing);
 `
 
 const Icon = styled.svg`
@@ -30,7 +30,7 @@ const Icon = styled.svg`
 
 const Name = styled.p`
     margin: 0;
-    font-size: var(--font-size);
+    font-size: var(--normal-font-size);
     line-height: normal;
 `
 

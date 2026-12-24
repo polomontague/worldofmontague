@@ -50,10 +50,10 @@ const Window = styled.div`
 `
 
 const Message = styled.p`
-    padding: var(--spacing-medium);
+    padding: var(--medium-spacing);
     margin: 0;
     font-family: var(--serif);
-    font-size: var(--font-size);
+    font-size: var(--normal-font-size);
     color: var(--white);
     text-align: center;
 `
@@ -70,6 +70,6 @@ const Button = styled.button`
     border-top: var(--border-width) solid var(--dark-grey);
     outline: none;
     font-family: var(--serif);
-    font-size: var(--font-size);
+    font-size: var(--normal-font-size);
     color: var(--white);
 `

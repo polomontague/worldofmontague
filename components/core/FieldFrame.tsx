@@ -9,7 +9,7 @@ const Frame = styled.div`
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-small);
+    gap: var(--small-spacing);
 `
 
 export const FieldFrame = ({ children }: FieldFrameProps) => {

@@ -35,7 +35,7 @@ const Bar = styled.ul`
     --outer-spacing: calc(calc(var(--field-size) - var(--inner-field-size)) / 2);
     display: -webkit-flex;
     display: flex;
-    gap: var(--spacing-small);
+    gap: var(--small-spacing);
     width: 100%;
     height: var(--field-size);
     padding: var(--outer-spacing);

@@ -77,13 +77,13 @@ const Button = styled.button`
     display: -webkit-flex;
     display: flex;
     height: 100%;
-    padding: 0 var(--spacing-medium) 0 var(--spacing-medium);
+    padding: 0 var(--medium-spacing) 0 var(--medium-spacing);
     background-color: transparent;
     border: none;
     border-radius: 0;
     outline: none;
     font-family: var(--serif);
-    font-size: var(--font-size);
+    font-size: var(--normal-font-size);
     color: var(--white);
     align-items: center;
     position: absolute;

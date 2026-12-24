@@ -29,7 +29,7 @@ const Frame = styled.div`
 `
 
 const Label = styled.p`
-    padding-left: var(--spacing-small);
+    padding-left: var(--small-spacing);
     margin: 0;
     font-family: var(--condensed);
     font-size: var(--font-size-small);
@@ -50,7 +50,7 @@ const Group = styled.div`
 
 const Description = styled.p`
     padding: 0;
-    padding-left: var(--spacing-medium);
+    padding-left: var(--medium-spacing);
     margin: 0;
     font-family: var(--serif);
     font-size: var(--font-size-small);
