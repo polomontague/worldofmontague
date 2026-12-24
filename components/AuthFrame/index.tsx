@@ -29,7 +29,11 @@ const Frame = styled.div`
     justify-content: center;
     align-items: center;
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
+
+    @media screen and (max-width: 1000px) {
+        min-height: calc(100dvh - var(--header-height) - var(--main-navigation-button-height));
+    }
 `
 
 const Container = styled.div`

@@ -72,6 +72,8 @@ const ContainerLogo = styled.header<{ $breakpoint: number}>`
         left: 0;
         top: 0;
         right: 0;
+        background-color: var(--black);
+        border-right: none;
         border-bottom: var(--border-width) solid var(--dark-grey);
     }
 `
@@ -96,6 +98,7 @@ const NavigationContainer = styled.div<{ $breakpoint: number }>`
         left: 0;
         right: 0;
         bottom: 0;
+        background-color: var(--black);
     }
 `
 
@@ -104,5 +107,6 @@ const Content = styled.div<{ $breakpoint: number }>`
 
     @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
         padding-top: var(--header-height);
+        padding-bottom: var(--main-navigation-button-height);
     }
 `
