@@ -9,9 +9,9 @@ type AuthLayoutProps = {
 export default function AuthLayout({ children }: AuthLayoutProps) {
     return (
         <AuthFrame
-            links={[
-                { href: ROUTES.login, label: "Login" },
-                { href: ROUTES.register, label: "Join" }
+            options={[
+                { route: ROUTES.login, label: "Login" },
+                { route: ROUTES.register, label: "Join" }
             ]}
         >
             {children}

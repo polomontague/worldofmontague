@@ -12,6 +12,7 @@ import { useCookies } from "react-cookie"
 import { UserContext } from "@/contexts/UserContext"
 import { API } from "@/lib/API"
 import { User } from "@/types/User"
+import { Heading } from "../core/Heading"
 
 export const LoginForm = () => {
     const [email, setEmail] = useState("")
@@ -60,10 +61,11 @@ export const LoginForm = () => {
 
     return (
         <Form onSubmit={handleSubmit}>
+            <Heading label="Welcome Back" />
             <FieldFrame>
                 <TextInput placeholder="Email..." value={email} onChange={setEmail} />
                 <PasswordInput placeholder="Password..." value={password} onChange={setPassword} />
-                <Button label="Login" disabled={submitDisabled} loading={loading} />
+                <Button label="Login" disabled={false} loading={loading} />
             </FieldFrame>
             <Alert
                 open={Boolean(error)}

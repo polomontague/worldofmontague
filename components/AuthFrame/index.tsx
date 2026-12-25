@@ -1,21 +1,21 @@
 import { ReactNode } from "react"
 import styled from "styled-components"
-import { LinkBar, Link } from "./LinkBar"
 import { Logo } from "./Logo"
 import { FieldFrame } from "../core/FieldFrame"
+import { LinkBar, LinkBarOption } from "../core/LinkBar"
 
 type AuthFrameProps = {
-    links: Link[],
+    options: LinkBarOption[],
     children: ReactNode
 }
 
-export const AuthFrame = ({ links, children }: AuthFrameProps) => {
+export const AuthFrame = ({ options, children }: AuthFrameProps) => {
     return (
         <Frame>
             <Container>
                 <Logo />
                 <FieldFrame>
-                    <LinkBar links={links} />
+                    <LinkBar options={options} />
                     {children}
                 </FieldFrame>
             </Container>
@@ -38,5 +38,5 @@ const Frame = styled.div`
 
 const Container = styled.div`
     width: 100%;
-    max-width: 300px;
+    max-width: 448px;
 `

@@ -22,16 +22,15 @@
 	--grey: #777777;
 	--white: #ffffff;
 
-    
-
 	/* Fonts */
     --serif: var(--dm-serif-display-font);
     --sans-serif: var(--inter-font);
 	/*--serif: "Georgia", serif;
 	--sans-serif: "Jost", "Futura", sans-serif;*/
 	--condensed: "Barlow Condensed", "DIN Condensed", sans-serif;
-	--normal-font-size: 14px;
 	--small-font-size: 10px;
+	--normal-font-size: 14px;
+	--heading-font-size: 60px;
     --normal-letter-spacing: 0.1em;
     --line-height: 1.8;
 
@@ -40,10 +39,10 @@
 	--border-radius: 2px; /* Border Radius for inputs */
 	--border-radius-large: 12px;
 	--spacing-very-small: 4px;
-	--small-spacing: 6px; /* General spacing between objects */
-	--medium-spacing: 12px;
-	--large-spacing: 18px;
-	--field-size: 32px;
+	--small-spacing: 8px; /* General spacing between objects */
+	--medium-spacing: 16px;
+	--large-spacing: 24px;
+	--field-size: 46px;
 	--inner-field-size: 24px;
 	--border-width: 1px;
 	--button-font-size: 11px;

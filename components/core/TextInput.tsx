@@ -8,43 +8,28 @@ type TextInputProps = {
     onChange: (value: string) => void
 }
 
-export const TextInput = ({ borderless, placeholder, value, onChange }: TextInputProps) => {
+export const TextInput = ({ borderless = false, placeholder, value, onChange }: TextInputProps) => {
     return (
-        <ScaleWrapper $borderless={borderless ?? false}>
-            <Input
-                type="text"
-                placeholder={placeholder}
-                value={value}
-                onChange={(evt) => onChange(evt.target.value)}
-            />
-        </ScaleWrapper>
+        <Input
+            type="text"
+            $borderless={borderless}
+            placeholder={placeholder}
+            value={value}
+            onChange={(evt) => onChange(evt.target.value)}
+        />
     )
 }
 
-const ScaleWrapper = styled.div<{ $borderless: boolean }>`
+const Input = styled.input<{ $borderless: boolean }>`
     width: 100%;
     height: var(--field-size);
-    background-color: var(--very-dark-grey);
+    padding-left: var(--medium-spacing);
+    padding-right: var(--medium-spacing);
+    background-color: var(--black);
     border: ${({ $borderless }) => $borderless ? "none" : "var(--border-width) solid var(--dark-grey)"};
-    border-radius: ${({ $borderless }) => $borderless ? "0" : "var(--border-radius)"};
-`
-
-const Input = styled.input`
-    display: -webkit-flex;
-    display: flex;
-    width: var(--scaled-width-and-height);
-    height: var(--scaled-width-and-height);
-    padding: 0 var(--scaled-spacing-medium) 0 var(--scaled-spacing-medium);
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    outline: none;
-    font-family: var(--serif);
-    font-size: 16px;
+    font-family: var(--sans-serif);
+    font-size: var(--medium-font-size);
     color: var(--white);
-    transform: scale(var(--scale));
-    transform-origin: top left;
-    align-items: center;
 
     &::placeholder {
         color: var(--grey);
@@ -56,8 +41,8 @@ const Input = styled.input`
     }
 
     &:-webkit-autofill { /* Chrome, Safari, Edge */
-        -webkit-box-shadow: 0 0 0 1000px var(--very-dark-grey) inset;
-        box-shadow: 0 0 0 1000px var(--very-dark-grey) inset;
+        -webkit-box-shadow: 0 0 0 1000px var(--black) inset;
+        box-shadow: 0 0 0 1000px var(--black) inset;
         -webkit-text-fill-color: var(--white);
         caret-color: var(--white);
     }

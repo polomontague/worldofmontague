@@ -3,5 +3,6 @@ export const ROUTES = {
     register: "/join",
     brand: (slug: string) => `/brands/${slug}`,
     home: "/",
-    browse: "/browse"
+    browse: "/browse",
+    account: "/account"
 }

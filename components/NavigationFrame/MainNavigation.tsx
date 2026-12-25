@@ -4,16 +4,12 @@ import Link from "next/link"
 import { ROUTES } from "@/constants/routes"
 import { usePathname } from "next/navigation"
 
-type MainNavigationProps = {
-    breakpoint: number
-}
-
 type Item = {
     route: string,
     label: string
 }
 
-export const MainNavigation = ({ breakpoint }: MainNavigationProps) => {
+export const MainNavigation = () => {
     const pathname = usePathname()
     const items: Item[] = [
         { route: ROUTES.home, label: "The Edit" },
@@ -22,7 +18,7 @@ export const MainNavigation = ({ breakpoint }: MainNavigationProps) => {
     
     return (
         <Navigation aria-label="Main Navigation">
-            <List $breakpoint={breakpoint}>
+            <List>
                 {items.map(({ route, label }, i) => (
                     <ListItem key={route}>
                         <Button
@@ -43,7 +39,7 @@ const Navigation = styled.nav`
     width: 100%;
 `
 
-const List = styled.ul<{ $breakpoint: number}>`
+const List = styled.ul`
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
@@ -52,7 +48,7 @@ const List = styled.ul<{ $breakpoint: number}>`
     border-top: var(--border-width) solid var(--dark-grey);
     border-bottom: var(--border-width) solid var(--dark-grey);
 
-    @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
+    @media screen and (max-width: 1000px) {
         flex-direction: row;
     }
 `

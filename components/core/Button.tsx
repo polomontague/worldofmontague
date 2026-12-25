@@ -8,10 +8,10 @@ type ButtonProps = {
     onClick?: () => void
 }
 
-export const Button = ({ label, disabled, loading, onClick }: ButtonProps) => {
+export const Button = ({ label, disabled = false, loading = false, onClick }: ButtonProps) => {
     return (
-        <ButtonStyled
-            disabled={Boolean(disabled || loading)}
+        <StyledButton
+            disabled={disabled || loading}
             onClick={onClick ? () => onClick() : undefined}
         >
             {label}
@@ -20,11 +20,11 @@ export const Button = ({ label, disabled, loading, onClick }: ButtonProps) => {
                     <Spinner />
                 </ContainerSpinner>
             ) : null}
-        </ButtonStyled>
+        </StyledButton>
     )
 }
 
-const ButtonStyled = styled.button`
+const StyledButton = styled.button`
     display: -webkit-flex;
     display: flex;
     justify-content: center;
@@ -33,12 +33,9 @@ const ButtonStyled = styled.button`
     height: var(--field-size);
     background-color: var(--white);
     border: none;
-    border-radius: var(--border-radius);
-    outline: none;
-    font-family: var(--serif);
-    font-size: var(--button-font-size);
+    font-family: var(--sans-serif);
+    font-size: var(--normal-font-size);
     color: var(--black);
-    text-transform: uppercase;
     position: relative;
 
     &:disabled{
