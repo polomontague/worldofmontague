@@ -20,3 +20,7 @@ export const AuthSchemas = {
         })
     }
 }
+
+
+export type RegisterBody = z.infer<typeof AuthSchemas.register.body>
+export type LoginBody = z.infer<typeof AuthSchemas.login.body>
