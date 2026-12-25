@@ -96,7 +96,12 @@ const formDataToJSON = (formData: FormData) => {
 const formatZodError = (error: ZodError) => {
     const fields: Record<string, string> = {}
     error.issues.forEach(issue => {
-        const key = issue.path.join(".") // handles nested fields
+        const key = issue.path.reduce<string>((acc, segment) => {
+            if (typeof segment === "number") {
+                return `${acc}[${segment}]`
+            }
+            return acc ? `${acc}.${String(segment)}` : String(segment)
+        }, "") // handles nested fields and array indexes
         // only assign first error per field
         if (!fields[key]) {
             fields[key] = issue.message

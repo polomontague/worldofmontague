@@ -900,7 +900,13 @@
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "url"
+                  ]
+                }
+              ]
             },
             "users": {
               "checks": [
@@ -1020,7 +1026,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c7555bcb2e9f9303fb1b04ee4fafa88eca1ec3d7fa429118b00b207e71600a9f"
+    "storageHash": "ac11d799f8fe18cda06afa00e47bf93bdd1e4a1f229e98d3b86ea1d2572c0019"
   },
   "capabilities": {
     "postgres": {

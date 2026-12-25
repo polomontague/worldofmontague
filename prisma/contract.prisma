@@ -33,7 +33,7 @@ model Products {
 	images ProductImages[]
 	name VarChar(200)
 	description VarChar(300)
-	url VarChar(200)
+	url VarChar(200) @unique
 	@@map("products")
 	@@fullTextIndex([name], name: "products_search")
 }
