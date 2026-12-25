@@ -8,10 +8,10 @@ enum Role {
 
 model User {
 	id Int @id @default(autoincrement())
-	first_name VarChar(30)
-	last_name VarChar(60)
-	email VarChar(70) @unique
-	password VarChar(255)
+	first_name Varchar(30)
+	last_name Varchar(60)
+	email Varchar(70) @unique
+	password Varchar(255)
 	role Role @default(user)
 	@@map("users")
 	@@fullTextIndex([first_name, last_name], name: "users_search")
@@ -19,8 +19,8 @@ model User {
 
 model Brands {
 	id Int @id @default(autoincrement())
-	name VarChar(30)
-	url VarChar(200)
+	name Varchar(30)
+	url Varchar(200)
 	@@map("brands")
 	@@fullTextIndex([name], name: "brands_search")
 }
@@ -31,9 +31,9 @@ model Products {
 	brand Brands @relation(fields: [brand_id], references: [id])
 	collections Collections[]
 	images ProductImages[]
-	name VarChar(200)
-	description VarChar(300)
-	url VarChar(200) @unique
+	name Varchar(200)
+	description Varchar(300)
+	url Varchar(200) @unique
 	@@map("products")
 	@@fullTextIndex([name], name: "products_search")
 }
@@ -44,15 +44,15 @@ model ProductImages {
 	product Products @relation(fields: [product_id], references: [id], onDelete: Cascade)
 	width Int
 	height Int
-	url VarChar(200)
+	url Varchar(200)
 	@@map("product_images")
 }
 
 model Collections {
 	id Int @id @default(autoincrement())
 	products Products[]
-	name VarChar(100)
-	description VarChar(300)
+	name Varchar(100)
+	description Varchar(300)
 	@@map("collections")
 	@@fullTextIndex([name], name: "collections_search")
 }
