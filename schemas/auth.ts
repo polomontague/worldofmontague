@@ -15,7 +15,7 @@ export const AuthSchemas = {
     },
     login: {
         body: z.object({
-            email: z.string("email must be a string").max(COLUMN_LENGTHS, `email must be ${COLUMN_LENGTHS.users.email} or fewer characters`).refine(value => Validation.email(value), "email must be a valid email"),
+            email: z.string("email must be a string").max(COLUMN_LENGTHS.users.email, `email must be ${COLUMN_LENGTHS.users.email} or fewer characters`).refine(value => Validation.email(value), "email must be a valid email"),
             password: z.string("password must be a string").refine(value => Validation.password(value), "password must be a valid password")
         })
     }
