@@ -32,6 +32,7 @@ model Products {
 	collections Collections[]
 	images ProductImages[]
 	name VarChar(200)
+	description VarChar(300)
 	url VarChar(200)
 	@@map("products")
 	@@fullTextIndex([name], name: "products_search")
@@ -50,7 +51,8 @@ model ProductImages {
 model Collections {
 	id Int @id @default(autoincrement())
 	products Products[]
-	name VarChar(200)
+	name VarChar(100)
+	description VarChar(300)
 	@@map("collections")
 	@@fullTextIndex([name], name: "collections_search")
 }

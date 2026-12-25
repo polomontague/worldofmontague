@@ -31,14 +31,15 @@ export const PUT = async (req: NextRequest, props: {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
         const { collection_id } = await Request.params(props, CollectionSchemas.collection.params)
-        const { name } = await Request.body(req, CollectionSchemas.collection.body)
+        const { name, description } = await Request.body(req, CollectionSchemas.collection.body)
         if (!await CollectionsDAO.getCollectionById(collection_id)) return Response.notFound()
         const collections = await CollectionsDAO.getCollections({ name })
         const existingCollection = collections.length ? collections[0] : undefined
         if (existingCollection && existingCollection.id !== collection_id) return Response.alreadyExists()
 
         const collection = await CollectionsDAO.updateCollection(collection_id, {
-            name
+            name,
+            description
         })
 
         return Response.ok({ collection })

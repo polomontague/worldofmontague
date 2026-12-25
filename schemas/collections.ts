@@ -7,7 +7,8 @@ export const CollectionSchemas = {
             collection_id: z.coerce.number("collection_id must be a number").min(1, "collection_id must be 1 or greater")
         }),
         body: z.object({
-            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters")
+            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
+            description: z.string("description must be a string").trim().min(1, "description must be 1 or more characters")
         })
     },
     collections: {

@@ -11,13 +11,14 @@ export const POST = async (req: NextRequest) => {
     try {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
-        const { name } = await Request.body(req, CollectionSchemas.collection.body)
+        const { name, description } = await Request.body(req, CollectionSchemas.collection.body)
         const collections = await CollectionsDAO.getCollections({ name })
         const existingCollection = collections.length ? collections[0] : undefined
         if (existingCollection) return Response.alreadyExists()
 
         const collection = await CollectionsDAO.createCollection({
-            name
+            name,
+            description
         })
 
         return Response.created({ collection })

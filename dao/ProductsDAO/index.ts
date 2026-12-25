@@ -18,9 +18,10 @@ type GetProductsOptions = {
 }
 
 export const ProductsDAO = {
-    createProduct: async ({ name, brand_id, images, url }: ProductData): Promise<Product> => {
+    createProduct: async ({ name, description, brand_id, images, url }: ProductData): Promise<Product> => {
         const result = await productsBaseQuery().create({
             name,
+            description,
             brand_id,
             images: (productImages) => productImages.create(images),
             url

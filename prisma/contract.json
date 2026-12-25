@@ -97,6 +97,16 @@
           },
           "Collections": {
             "fields": {
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 300
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -110,7 +120,7 @@
                   "codecId": "sql/varchar@1",
                   "kind": "scalar",
                   "typeParams": {
-                    "length": 200
+                    "length": 100
                   }
                 }
               }
@@ -147,6 +157,9 @@
             },
             "storage": {
               "fields": {
+                "description": {
+                  "column": "description"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -312,6 +325,16 @@
                   "kind": "scalar"
                 }
               },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 300
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -405,6 +428,9 @@
               "fields": {
                 "brand_id": {
                   "column": "brand_id"
+                },
+                "description": {
+                  "column": "description"
                 },
                 "id": {
                   "column": "id"
@@ -575,6 +601,14 @@
             },
             "collections": {
               "columns": {
+                "description": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 300
+                  }
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -589,7 +623,7 @@
                   "dataType": "pg/varchar",
                   "nullable": false,
                   "typeParams": {
-                    "length": 200
+                    "length": 100
                   }
                 }
               },
@@ -778,6 +812,14 @@
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
+                },
+                "description": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 300
+                  }
                 },
                 "id": {
                   "codecId": "pg/int4@1",
@@ -978,7 +1020,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ebfa5dc9013befa969a47a19572b36eff44b6ab8841e6c7d4a31b1541fac60ab"
+    "storageHash": "c7555bcb2e9f9303fb1b04ee4fafa88eca1ec3d7fa429118b00b207e71600a9f"
   },
   "capabilities": {
     "postgres": {

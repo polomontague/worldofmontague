@@ -13,9 +13,10 @@ type GetCollectionsOptions = {
 }
 
 export const CollectionsDAO = {
-    createCollection: async ({ name }: CollectionData): Promise<Collection> => {
+    createCollection: async ({ name, description }: CollectionData): Promise<Collection> => {
         const result = await collectionsBaseQuery().create({
-            name
+            name,
+            description
         })
         return assembleCollection(result)
     },

@@ -1,7 +1,7 @@
 import { ReactNode } from "react"
 import styled from "styled-components"
 
-type Paragraph = {
+type ParagraphProps = {
     children: ReactNode
 }
 

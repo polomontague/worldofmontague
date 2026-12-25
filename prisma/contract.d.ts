@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'ebfa5dc9013befa969a47a19572b36eff44b6ab8841e6c7d4a31b1541fac60ab'>;
+  StorageHashBase<'c7555bcb2e9f9303fb1b04ee4fafa88eca1ec3d7fa429118b00b207e71600a9f'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -322,6 +322,7 @@ export namespace Models {
     readonly [RelationKeys]?: never;
   };
   export type public_Collections = {
+    description: FieldOutputTypes['public']['Collections']['description'];
     id: FieldOutputTypes['public']['Collections']['id'];
     name: FieldOutputTypes['public']['Collections']['name'];
     products: public_Products[];
@@ -345,6 +346,7 @@ export namespace Models {
   };
   export type public_Products = {
     brand_id: FieldOutputTypes['public']['Products']['brand_id'];
+    description: FieldOutputTypes['public']['Products']['description'];
     id: FieldOutputTypes['public']['Products']['id'];
     name: FieldOutputTypes['public']['Products']['name'];
     url: FieldOutputTypes['public']['Products']['url'];
@@ -439,6 +441,13 @@ type ContractBase = Omit<
             };
             readonly collections: {
               columns: {
+                readonly description: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 300 };
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -453,7 +462,7 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
-                  readonly typeParams: { readonly length: 200 };
+                  readonly typeParams: { readonly length: 100 };
                   readonly many: false;
                 };
               };
@@ -601,6 +610,13 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 300 };
                   readonly many: false;
                 };
                 readonly id: {
@@ -808,6 +824,14 @@ type ContractBase = Omit<
           };
           readonly Collections: {
             readonly fields: {
+              readonly description: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 300 };
+                };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -817,7 +841,7 @@ type ContractBase = Omit<
                 readonly type: {
                   readonly kind: 'scalar';
                   readonly codecId: 'sql/varchar@1';
-                  readonly typeParams: { readonly length: 200 };
+                  readonly typeParams: { readonly length: 100 };
                 };
               };
             };
@@ -845,6 +869,7 @@ type ContractBase = Omit<
               readonly table: 'collections';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
               };
@@ -955,6 +980,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 300 };
+                };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -1024,6 +1057,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly brand_id: { readonly column: 'brand_id' };
+                readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
                 readonly url: { readonly column: 'url' };
