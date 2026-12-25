@@ -1,12 +1,11 @@
 import { Brand } from "./Brand"
-import { Image } from "./Image"
 
 export type Product = {
     id: number,
     slug: string,
     name: string,
-    description: string,
     brand: Brand,
-    images: Image[],
+    description: string,
+    image_url: string,
     url: string // Purchase Link
 }

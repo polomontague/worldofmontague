@@ -30,22 +30,12 @@ model Products {
 	brand_id Int 
 	brand Brands @relation(fields: [brand_id], references: [id])
 	collections Collections[]
-	images ProductImages[]
 	name Varchar(200)
 	description Varchar(300)
+	image_url Varchar(200)
 	url Varchar(200) @unique
 	@@map("products")
 	@@fullTextIndex([name], name: "products_search")
-}
-
-model ProductImages {
-	id Int @id @default(autoincrement())
-	product_id Int
-	product Products @relation(fields: [product_id], references: [id], onDelete: Cascade)
-	width Int
-	height Int
-	url Varchar(200)
-	@@map("product_images")
 }
 
 model Collections {

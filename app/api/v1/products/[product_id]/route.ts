@@ -31,7 +31,7 @@ export const PUT = async (req: NextRequest, props: {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
         const { product_id } = await Request.params(props, ProductSchemas.product.params)
-        const { name, description, brand_id, images, url } = await Request.body(req, ProductSchemas.product.body)
+        const { name, brand_id, description, image_url, url } = await Request.body(req, ProductSchemas.product.body)
         if (!await ProductsDAO.getProductById(product_id)) return Response.notFound()
         const products = await ProductsDAO.getProducts({ url })
         const existingProduct = products.length ? products[0] : undefined
@@ -41,9 +41,9 @@ export const PUT = async (req: NextRequest, props: {
 
         const product = await ProductsDAO.updateProduct(product_id, {
             name,
-            description,
             brand_id,
-            images,
+            description,
+            image_url,
             url
         })
 

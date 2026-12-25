@@ -19,12 +19,12 @@ type GetProductsOptions = {
 }
 
 export const ProductsDAO = {
-    createProduct: async ({ name, description, brand_id, images, url }: ProductData): Promise<Product> => {
+    createProduct: async ({ name, brand_id, description, image_url, url }: ProductData): Promise<Product> => {
         const result = await productsBaseQuery().create({
             name,
-            description,
             brand_id,
-            images: (productImages) => productImages.create(images),
+            description,
+            image_url,
             url
         })
         return assembleProduct(result)
@@ -53,17 +53,14 @@ export const ProductsDAO = {
         const results = await products.all()
         return results.map(assembleProduct)
     },
-    updateProduct: async (productId: number, { name, description, brand_id, images, url }: ProductData): Promise<Product | undefined> => {
+    updateProduct: async (productId: number, { name, brand_id, description, image_url, url }: ProductData): Promise<Product | undefined> => {
         const result = await productsBaseQuery().where({
             id: productId
         }).updateFirst({
             name,
-            description,
             brand_id,
-            images: (productImages) => [
-                productImages.deleteAll(),
-                productImages.create(images)
-            ],
+            description,
+            image_url,
             url
         })
         return result ? assembleProduct(result) : undefined

@@ -12,7 +12,7 @@ export const POST = async (req: NextRequest) => {
     try {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
-        const { name, description, brand_id, images, url } = await Request.body(req, ProductSchemas.product.body)
+        const { name, brand_id, description, image_url, url } = await Request.body(req, ProductSchemas.product.body)
         const products = await ProductsDAO.getProducts({ url })
         const existingProduct = products.length ? products[0] : undefined
         if (existingProduct) return Response.alreadyExists()
@@ -21,9 +21,9 @@ export const POST = async (req: NextRequest) => {
         
         const product = await ProductsDAO.createProduct({
             name,
-            description,
             brand_id,
-            images,
+            description,
+            image_url,
             url
         })
         
@@ -48,6 +48,7 @@ export const GET = async (req: NextRequest) => {
 
         return Response.ok({ products })
     } catch (err) {
+        console.log(err)
         if (err instanceof HttpError) return err.response
         return Response.internalServerError()
     }
