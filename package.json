@@ -12,11 +12,11 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@prisma/orm-family-sql": "8.0.0-rc.30",
-    "@prisma/orm-framework": "8.0.0-rc.30",
-    "@prisma/orm-postgres": "8.0.0-rc.30",
-    "@prisma/orm-target-postgres": "8.0.0-rc.30",
-    "@prisma/orm-toolchain": "8.0.0-rc.30",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "axios": "^1.21.0",
@@ -42,7 +42,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "husky": "^9.1.7",
-    "prisma": "8.0.0-rc.46",
+    "prisma": "^8.0.1",
     "tsx": "^4.23.15",
     "typescript": "^5"
   }
