@@ -1,10 +1,9 @@
 "use client"
 import { UserContext } from "@/contexts/UserContext"
 import { useCookies } from "react-cookie"
-import { API_ROUTES } from "@/constants/api-routes"
 import { useEffect, useState, ReactNode } from "react"
 import { User } from "@/types/User"
-import { API } from "@/lib/API"
+import { AuthService } from "@/services/auth"
 
 type UserProviderProps = {
     children: ReactNode
@@ -16,10 +15,7 @@ export const UserProvider = (props: UserProviderProps) => {
 
     useEffect(() => {
         if (cookies.token) {
-            API.get<{ user: User }>({
-                endpoint: API_ROUTES.me,
-                authorize: true
-            }).then(body => {
+            AuthService.me().then(body => {
                 if (body.success) {
                     setUser(body.data.user)
                 }
