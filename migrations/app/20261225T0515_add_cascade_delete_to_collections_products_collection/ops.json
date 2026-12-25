@@ -1,0 +1,104 @@
+[
+  {
+    "id": "dropConstraint.collections_products.collections_products_collection_id_fkey",
+    "label": "Drop constraint \"collections_products_collection_id_fkey\" on \"collections_products\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "collections_products_collection_id_fkey",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"collections_products_collection_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"collections_products_collection_id_fkey\" on \"collections_products\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"collections_products_collection_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"collections_products\" DROP CONSTRAINT \"collections_products_collection_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"collections_products_collection_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"collections_products_collection_id_fkey\" on \"collections_products\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.collections_products.collections_products_collection_id_fkey",
+    "label": "Add foreign key \"collections_products_collection_id_fkey\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "collections_products_collection_id_fkey",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"collections_products_collection_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"collections_products_collection_id_fkey\" on \"collections_products\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"collections_products_collection_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"collections_products\"\nADD CONSTRAINT \"collections_products_collection_id_fkey\"\nFOREIGN KEY (\"collection_id\")\nREFERENCES \"public\".\"collections\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"collections_products_collection_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "collections_products_collection_id_fkey",
+          "public",
+          "\"public\".\"collections_products\"",
+          "f",
+          "[\"collection_id\"]",
+          "\"public\".\"collections\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

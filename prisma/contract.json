@@ -672,6 +672,7 @@
                   "index": {
                     "name": "collections_products_product_id_idx_22a2b7d2"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "product_id"
@@ -691,6 +692,7 @@
                   "index": {
                     "name": "collections_products_collection_id_idx_2151ded8"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "collection_id"
@@ -773,6 +775,7 @@
                   "index": {
                     "name": "product_images_product_id_idx_22a2b7d2"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "product_id"
@@ -1026,7 +1029,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ac11d799f8fe18cda06afa00e47bf93bdd1e4a1f229e98d3b86ea1d2572c0019"
+    "storageHash": "443ecd20ab02ffe3b0b41317cfbde1b94a529855d7b8a36022b19c009327afa7"
   },
   "capabilities": {
     "postgres": {

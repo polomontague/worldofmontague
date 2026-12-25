@@ -41,7 +41,7 @@ model Products {
 model ProductImages {
 	id Int @id @default(autoincrement())
 	product_id Int
-	product Products @relation(fields: [product_id], references: [id])
+	product Products @relation(fields: [product_id], references: [id], onDelete: Cascade)
 	width Int
 	height Int
 	url VarChar(200)
@@ -60,8 +60,8 @@ model Collections {
 model CollectionsProducts {
 	@@id([product_id, collection_id])
 	product_id Int
-	product Products @relation(fields: [product_id], references: [id])
+	product Products @relation(fields: [product_id], references: [id], onDelete: Cascade)
 	collection_id Int
-	collection Collections @relation(fields: [collection_id], references: [id])
+	collection Collections @relation(fields: [collection_id], references: [id], onDelete: Cascade)
 	@@map("collections_products")
 }

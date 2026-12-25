@@ -53,3 +53,22 @@ export const PUT = async (req: NextRequest, props: {
         return Response.internalServerError()
     }
 }
+
+export const DELETE = async (req: NextRequest, props: {
+    params: Promise<{ product_id: string }>
+}) => {
+    try {
+        const user = await Auth.authenticate(req)
+        if (user.role !== ROLES.admin) return Response.forbidden()
+        const { product_id } = await Request.params(props, ProductSchemas.product.params)
+
+        const product = await ProductsDAO.deleteProduct(product_id)
+        if (!product) return Response.notFound()
+
+        return Response.ok({ product })
+    } catch (err) {
+        console.log(err)
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}
