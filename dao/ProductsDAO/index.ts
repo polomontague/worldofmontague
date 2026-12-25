@@ -3,7 +3,6 @@ import { productsBaseQuery } from "./productsBaseQuery"
 import { Product } from "@/types/Product"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 import { or } from "@prisma/orm-postgres/orm-client"
-import { db } from "@/prisma/db"
 
 type ProductData = Omit<Product, "id" | "slug" | "brand"> & {
     brand_id: number
@@ -55,19 +54,17 @@ export const ProductsDAO = {
         return results.map(assembleProduct)
     },
     updateProduct: async (productId: number, { name, description, brand_id, images, url }: ProductData): Promise<Product | undefined> => {
-        const result = await db.transaction(async (tx) => {
-            await tx.orm.public.ProductImages.where({
-                product_id: productId
-            }).deleteAndCount()
-            return productsBaseQuery(tx.orm).where({
-                id: productId
-            }).updateFirst({
-                name,
-                description,
-                brand_id,
-                images: (productImages) => productImages.create(images),
-                url
-            })
+        const result = await productsBaseQuery().where({
+            id: productId
+        }).updateFirst({
+            name,
+            description,
+            brand_id,
+            images: (productImages) => [
+                productImages.deleteAll(),
+                productImages.create(images)
+            ],
+            url
         })
         return result ? assembleProduct(result) : undefined
     },
