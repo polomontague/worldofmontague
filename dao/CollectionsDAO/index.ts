@@ -38,13 +38,13 @@ export const CollectionsDAO = {
     updateCollection: async (collectionId: number, { name }: CollectionData): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId
-        }).update({ name })
+        }).updateFirst({ name })
         return result ? assembleCollection(result) : undefined
     },
     addProducts: async (collectionId: number, productIds: number[]): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId
-        }).update({
+        }).updateFirst({
             products: (products) => products.connect(productIds.map((id) => ({ id })))
         })
         return result ? assembleCollection(result) : undefined
@@ -52,7 +52,7 @@ export const CollectionsDAO = {
     removeProducts: async (collectionId: number, productIds: number[]): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId
-        }).update({
+        }).updateFirst({
             products: (products) => products.disconnect(productIds.map((id) => ({ id })))
         })
         return result ? assembleCollection(result) : undefined
@@ -60,7 +60,7 @@ export const CollectionsDAO = {
     deleteCollection: async (collectionId: number): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId
-        }).delete()
+        }).deleteFirst()
         return result ? assembleCollection(result) : undefined
     }
 }

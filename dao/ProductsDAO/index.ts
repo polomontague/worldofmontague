@@ -61,7 +61,7 @@ export const ProductsDAO = {
             }).deleteAndCount()
             return productsBaseQuery(tx.orm).where({
                 id: productId
-            }).update({
+            }).updateFirst({
                 name,
                 description,
                 brand_id,
@@ -74,7 +74,7 @@ export const ProductsDAO = {
     deleteProduct: async (productId: number): Promise<Product | undefined> => {
         const result = await productsBaseQuery().where({
             id: productId
-        }).delete()
+        }).deleteFirst()
         return result ? assembleProduct(result) : undefined
     }
 }

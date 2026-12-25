@@ -52,7 +52,7 @@ export const UsersDAO = {
     updateName: async (userId:  number, { first, last }: NameData): Promise<User["name"] | undefined> => {
         const result = await db.orm.public.User.select("first_name", "last_name").where({
             id: userId
-        }).update({
+        }).updateFirst({
             first_name: first,
             last_name: last
         })
@@ -64,18 +64,18 @@ export const UsersDAO = {
     updateEmail: async (userId: number, email: string): Promise<string | undefined> => {
         const result = await db.orm.public.User.select("email").where({
             id: userId
-        }).update({ email })
+        }).updateFirst({ email })
         return result ? result.email : undefined
     },
     updatePassword: async (userId: number, password: string): Promise<void> => {
         await db.orm.public.User.where({
             id: userId
-        }).update({ password })
+        }).updateFirst({ password })
     },
     deleteUser: async (userId: number): Promise<User | undefined> => {
         const result = await usersBaseQuery().where({
             id: userId
-        }).delete()
+        }).deleteFirst()
         return result ? assembleUser(result) : undefined
     }
 }

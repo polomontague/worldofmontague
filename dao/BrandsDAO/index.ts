@@ -35,13 +35,13 @@ export const BrandsDAO = {
     updateBrand: async (brandId: number, data: BrandData): Promise<Brand | undefined> => {
         const result = await brandsBaseQuery().where({
             id: brandId
-        }).update(data)
+        }).updateFirst(data)
         return result ? assembleBrand(result) : undefined
     },
     deleteBrand: async (brandId: number): Promise<Brand | undefined> => {
         const result = await brandsBaseQuery().where({
             id: brandId
-        }).delete()
+        }).deleteFirst()
         return result ? assembleBrand(result) : undefined
     }
 }
