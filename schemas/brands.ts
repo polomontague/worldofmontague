@@ -1,6 +1,7 @@
 import z from "zod"
 import { PAGINATION } from "@/constants/pagination"
 import { Validation } from "@/lib/Validation"
+import { COLUMN_LENGTHS } from "@/constants/column-lengths"
 
 export const BrandSchemas = {
     brand: {
@@ -8,8 +9,8 @@ export const BrandSchemas = {
             brand_id: z.coerce.number("brand_id must be a number").min(1, "brand_id must be 1 or greater")
         }),
         body: z.object({
-            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
-            url: z.string("url must be a string").trim().refine(value => Validation.url(value), "url must be a valid url")
+            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters").max(COLUMN_LENGTHS.brands.name, `name must be ${COLUMN_LENGTHS.brands.name} or fewer characters`),
+            url: z.string("url must be a string").trim().max(COLUMN_LENGTHS.brands.url, `url must be ${COLUMN_LENGTHS.brands.url} or fewer characters`).refine(value => Validation.url(value), "url must be a valid url")
         })
     },
     brands: {

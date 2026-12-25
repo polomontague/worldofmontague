@@ -1,6 +1,7 @@
 import { Validation } from "@/lib/Validation"
 import z from "zod"
 import { PAGINATION } from "@/constants/pagination"
+import { COLUMN_LENGTHS } from "@/constants/column-lengths"
 
 export const ProductSchemas = {
     product: {
@@ -8,11 +9,11 @@ export const ProductSchemas = {
             product_id: z.coerce.number("product_id must be a number").min(1, "product_id must be 1 or greater")
         }),
         body: z.object({
-            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
+            name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters").max(COLUMN_LENGTHS.products.name, `name must be ${COLUMN_LENGTHS.products.name} or fewer characters`),
             brand_id: z.number("brand_id must be a number").min(1, "brand_id must be 1 or greater"),
-            description: z.string("description must be a string").trim().min(1, "description must be a string"),
-            image_url: z.string("image_url must be a string").trim().refine(value => Validation.url(value), "image_url must be a valid url"),
-            url: z.string("url must be a string").trim().refine(value => Validation.url(value), "url must be a valid url")
+            description: z.string("description must be a string").trim().min(1, "description must be 1 or more characters").max(COLUMN_LENGTHS.products.description, `description must be ${COLUMN_LENGTHS.products.description} or fewer characters`),
+            image_url: z.string("image_url must be a string").trim().max(COLUMN_LENGTHS.products.image_url, `image_url must be ${COLUMN_LENGTHS.products.image_url} or fewer characters`).refine(value => Validation.url(value), "image_url must be a valid url"),
+            url: z.string("url must be a string").trim().max(COLUMN_LENGTHS.products.url, `url must be ${COLUMN_LENGTHS.products.url} or fewer characters`).refine(value => Validation.url(value), "url must be a valid url")
         })
     },
     products: {
