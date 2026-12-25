@@ -18,6 +18,12 @@ export const UserSchemas = {
             body: z.object({
                 email: z.string("email must be a string").max(COLUMN_LENGTHS.users.email, `email must be ${COLUMN_LENGTHS.users.email} or fewer characters`).refine(value => Validation.email(value), "email must be a vaid email")
             })
+        },
+        password: {
+            body: z.object({
+                current_password: z.string("current_password must be a string").trim().refine(value => Validation.password(value), "current_password must be a valid password"),
+                new_password: z.string("new_password must be a string").trim().refine(value => Validation.password(value), "new_password must be a valid password")
+            })
         }
     },
     users: {
