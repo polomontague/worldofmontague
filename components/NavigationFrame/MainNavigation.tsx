@@ -70,7 +70,7 @@ const Button = styled(Link)<{ $selected: boolean }>`
 
 const Number = styled.span`
     font-family: var(--sans-serif);
-    font-size: var(--small-font-size);
+    font-size: var(--very-small-font-size);
     color: var(--grey);
 `
 

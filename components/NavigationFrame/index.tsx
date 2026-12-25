@@ -25,7 +25,9 @@ export const NavigationFrame = ({ children }: NavigationFrameProps) => {
                 </NavigationContainer>
             </Sidebar>
             <Content>
-                {children}
+                <Page>
+                    {children}
+                </Page>
             </Content>
         </Frame>
     )
@@ -121,4 +123,8 @@ const Content = styled.div`
         padding-top: var(--header-height);
         padding-bottom: var(--main-navigation-button-height);
     }
+`
+
+const Page = styled.main`
+    padding: var(--large-spacing);
 `

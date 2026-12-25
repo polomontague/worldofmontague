@@ -20,19 +20,19 @@
 	--very-dark-grey: #111111;
 	--dark-grey: #222222;
 	--grey: #777777;
+	--light-grey: #aaaaaa;
 	--white: #ffffff;
 
 	/* Fonts */
     --serif: var(--dm-serif-display-font);
     --sans-serif: var(--inter-font);
-	/*--serif: "Georgia", serif;
-	--sans-serif: "Jost", "Futura", sans-serif;*/
 	--condensed: "Barlow Condensed", "DIN Condensed", sans-serif;
-	--small-font-size: 10px;
+	--very-small-font-size: 10px;
+	--small-font-size: 12px;
 	--normal-font-size: 14px;
-	--heading-font-size: 60px;
+	--heading-font-size: 56px;
     --normal-letter-spacing: 0.1em;
-    --line-height: 1.8;
+    --large-line-height: 1.8;
 
 	/* Sizes */
 	--sidebar-width: 300px; /* Width of the sidebar in desktop view */
