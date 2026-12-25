@@ -6,4 +6,4 @@ Commands to run:
 
 `npx prisma migration plan --name <what_changed>` - Write the migration files<br />
 
-`npx prisma db migrate --advance-ref db` - Apply migration and move the `db` ref, so the next plan starts from the current schema
+`npx prisma db migrate` - Apply migration and move the `db` ref, so the next plan starts from the current schema
