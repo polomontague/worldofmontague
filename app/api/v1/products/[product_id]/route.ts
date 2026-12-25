@@ -67,7 +67,6 @@ export const DELETE = async (req: NextRequest, props: {
 
         return Response.ok({ product })
     } catch (err) {
-        console.log(err)
         if (err instanceof HttpError) return err.response
         return Response.internalServerError()
     }

@@ -20,7 +20,7 @@ model User {
 model Brands {
 	id Int @id @default(autoincrement())
 	name Varchar(30)
-	url Varchar(200)
+	url Varchar(200) @unique
 	@@map("brands")
 	@@fullTextIndex([name], name: "brands_search")
 }
