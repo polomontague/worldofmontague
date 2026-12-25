@@ -33,3 +33,22 @@ export const POST = async (req: NextRequest) => {
         return Response.internalServerError()
     }
 }
+
+export const GET = async (req: NextRequest) => {
+    try {
+        const { search, brand_id, collection_id, results, page } = Request.query(req, ProductSchemas.products.query)
+
+        const products = await ProductsDAO.getProducts({
+            search,
+            brand_id,
+            collection_id,
+            limit: results,
+            offset: (page - 1) * results
+        })
+
+        return Response.ok({ products })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}
