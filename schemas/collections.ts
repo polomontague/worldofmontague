@@ -26,7 +26,10 @@ export const CollectionSchemas = {
     },
     collectionProducts: {
         body: z.object({
-            product_ids: z.array(z.number("product_ids must contain numbers").int("product_ids must contain integers").min(1, "product_ids must contain numbers 1 or greater"), "product_ids must be an array").min(1, "product_ids must contain 1 or more ids").max(PAGINATION.results.max, "product_ids must contain 1000 or fewer ids").transform(value => [...new Set(value)])
+            products: z.array(z.object({
+                product_id: z.number("product_id must be a number").int("product_id must be an integer").min(1, "product_id must be 1 or greater"),
+                description: z.string("description must be a string").trim().min(1, "description must be 1 or more characters").max(300, "description must be 300 or fewer characters")
+            }, "products must contain objects"), "products must be an array").min(1, "products must contain 1 or more products").max(PAGINATION.results.max, "products must contain 1000 or fewer products").transform(value => [...new Map(value.map((product) => [product.product_id, product])).values()])
         }),
         query: z.object({
             search: z.preprocess(value => value || undefined, z.string().trim().min(1, "search must be 1 or more characters").optional()),

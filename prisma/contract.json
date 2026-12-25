@@ -176,6 +176,16 @@
                   "kind": "scalar"
                 }
               },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 300
+                  }
+                }
+              },
               "product_id": {
                 "nullable": false,
                 "type": {
@@ -222,6 +232,9 @@
               "fields": {
                 "collection_id": {
                   "column": "collection_id"
+                },
+                "description": {
+                  "column": "description"
                 },
                 "product_id": {
                   "column": "product_id"
@@ -580,6 +593,14 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
+                "description": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 300
+                  }
+                },
                 "product_id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -882,7 +903,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "bfbe3c99985e99646514486f0dea9214ec99531b21e9de73415efb37d1fd235c"
+    "storageHash": "b591499c6303d0b62df90857580ab715642463b463d90a9e83cc9de96d281e41"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

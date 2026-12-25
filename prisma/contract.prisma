@@ -53,5 +53,6 @@ model CollectionsProducts {
 	product Products @relation(fields: [product_id], references: [id], onDelete: Cascade)
 	collection_id Int
 	collection Collections @relation(fields: [collection_id], references: [id], onDelete: Cascade)
+	description Varchar(300)
 	@@map("collections_products")
 }

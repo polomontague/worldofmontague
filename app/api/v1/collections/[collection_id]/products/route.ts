@@ -37,15 +37,19 @@ export const POST = async (req: NextRequest, props: {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
         const { collection_id } = await Request.params(props, CollectionSchemas.collection.params)
-        const { product_ids } = await Request.body(req, CollectionSchemas.collectionProducts.body)
+        const { products: collectionProducts } = await Request.body(req, CollectionSchemas.collectionProducts.body)
+        const product_ids = collectionProducts.map((collectionProduct) => collectionProduct.product_id)
         if (!await CollectionsDAO.getCollectionById(collection_id)) return Response.notFound()
         const products = await ProductsDAO.getProducts({ product_ids })
         if (products.length !== product_ids.length) return Response.childNotFound()
         const existingProducts = await ProductsDAO.getProducts({ collection_id, product_ids })
         const existingProductIds = existingProducts.map((product) => product.id)
-        const newProductIds = product_ids.filter((productId) => !existingProductIds.includes(productId))
+        const newProducts = collectionProducts.filter((collectionProduct) => !existingProductIds.includes(collectionProduct.product_id)).map(({ product_id, description }) => ({
+            productId: product_id,
+            description
+        }))
 
-        if (newProductIds.length) await CollectionsDAO.addProducts(collection_id, newProductIds)
+        if (newProducts.length) await CollectionsDAO.addProducts(collection_id, newProducts)
 
         return Response.ok({ products })
     } catch (err) {
