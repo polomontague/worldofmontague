@@ -4,6 +4,9 @@ import { PAGINATION } from "@/constants/pagination"
 
 export const ProductSchemas = {
     product: {
+        params: z.object({
+            product_id: z.coerce.number("product_id must be a number").min(1, "product_id must be 1 or greater")
+        }),
         body: z.object({
             name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters"),
             description: z.string("description must be a string").trim().min(1, "description must be a string"),
