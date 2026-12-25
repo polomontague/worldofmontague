@@ -9,6 +9,7 @@
     "lint": "eslint",
     "contract:emit": "prisma contract emit",
     "typecheck": "npx tsc --noEmit",
+    "seed": "tsx scripts/seed.ts",
     "prepare": "husky"
   },
   "dependencies": {
