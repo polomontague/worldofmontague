@@ -24,4 +24,4 @@ export const BrandSchemas = {
 
 
 export type BrandBody = z.infer<typeof BrandSchemas.brand.body>
-export type GetBrandsOptions = Partial<z.infer<typeof BrandSchemas.brands.query>>
+export type GetBrandsQuery = Partial<z.infer<typeof BrandSchemas.brands.query>>

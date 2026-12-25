@@ -1,7 +1,7 @@
 import { API } from "@/lib/API"
 import { Brand } from "@/types/Brand"
 import { API_ROUTES } from "@/constants/api-routes"
-import { BrandBody, GetBrandsOptions } from "@/schemas/brands"
+import { BrandBody, GetBrandsQuery } from "@/schemas/brands"
 
 export const BrandsService = {
     createBrand: async (data: BrandBody) => {
@@ -16,7 +16,7 @@ export const BrandsService = {
             endpoint: API_ROUTES.getBrand(brandId)
         })
     },
-    getBrands: async (options: GetBrandsOptions) => {
+    getBrands: async (options: GetBrandsQuery) => {
         return API.get<{ brands: Brand[] }>({
             endpoint: API_ROUTES.getBrands(options)
         })

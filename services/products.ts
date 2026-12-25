@@ -1,5 +1,5 @@
 import { API } from "@/lib/API"
-import { GetProductsOptions, ProductBody } from "@/schemas/products"
+import { GetProductsQuery, ProductBody } from "@/schemas/products"
 import { Product } from "@/types/Product"
 import { API_ROUTES } from "@/constants/api-routes"
 
@@ -16,7 +16,7 @@ export const ProductsService = {
             endpoint: API_ROUTES.getProduct(productId)
         })
     },
-    getProducts: async (options: GetProductsOptions) => {
+    getProducts: async (options: GetProductsQuery) => {
         return API.get<{ products: Product[] }>({
             endpoint: API_ROUTES.getProducts(options)
         })

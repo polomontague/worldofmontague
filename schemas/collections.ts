@@ -39,3 +39,6 @@ export const CollectionSchemas = {
         })
     }
 }
+
+export type CollectionBody = z.infer<typeof CollectionSchemas.collection.body>
+export type GetCollectionsQuery = Partial<z.infer<typeof CollectionSchemas.collections.query>>

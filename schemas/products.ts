@@ -28,4 +28,4 @@ export const ProductSchemas = {
 }
 
 export type ProductBody = z.infer<typeof ProductSchemas.product.body>
-export type GetProductsOptions = Partial<z.infer<typeof ProductSchemas.products.query>>
+export type GetProductsQuery = Partial<z.infer<typeof ProductSchemas.products.query>>
