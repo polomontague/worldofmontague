@@ -1,6 +1,7 @@
 import z from "zod"
 import { PAGINATION } from "@/constants/pagination"
 import { COLUMN_LENGTHS } from "@/constants/column-lengths"
+import { Validation } from "@/lib/Validation"
 
 export const UserSchemas = {
     user: {
@@ -11,6 +12,11 @@ export const UserSchemas = {
             body: z.object({
                 first: z.string("first must be a string").min(1, "first must be 1 or more characters").max(COLUMN_LENGTHS.users.first_name, `first must be ${COLUMN_LENGTHS.users.first_name} or fewer characters`),
                 last: z.string("last must be a string").min(1, "last must be 1 or more characters").max(COLUMN_LENGTHS.users.last_name, `last must be ${COLUMN_LENGTHS.users.last_name} or fewer characters`)
+            })
+        },
+        email: {
+            body: z.object({
+                email: z.string("email must be a string").max(COLUMN_LENGTHS.users.email, `email must be ${COLUMN_LENGTHS.users.email} or fewer characters`).refine(value => Validation.email(value), "email must be a vaid email")
             })
         }
     },
