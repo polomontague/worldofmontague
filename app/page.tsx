@@ -1,7 +1,7 @@
-export default function Home() {
+import { TheEdit } from "@/components/pages/TheEdit"
+
+export default function TheEditPage() {
 	return (
-		<div>
-			Home
-		</div>
+		<TheEdit />
 	)
 }
