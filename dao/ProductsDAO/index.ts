@@ -4,13 +4,15 @@ import { Product } from "@/types/Product"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 import { or } from "@prisma/orm-postgres/orm-client"
 
-type ProductData = Omit<Product, "id" | "slug" | "brand"> & {
-    brand_id: number
+type ProductData = Omit<Product, "id" | "slug" | "brand" | "category"> & {
+    brand_id: number,
+    category_id: number
 }
 
 type GetProductsOptions = {
     search?: string,
     brand_id?: number,
+    category_id?: number,
     collection_id?: number,
     product_ids?: number[],
     url?: string,
@@ -19,10 +21,11 @@ type GetProductsOptions = {
 }
 
 export const ProductsDAO = {
-    createProduct: async ({ name, brand_id, description, image_url, url }: ProductData): Promise<Product> => {
+    createProduct: async ({ name, brand_id, category_id, description, image_url, url }: ProductData): Promise<Product> => {
         const result = await productsBaseQuery().create({
             name,
             brand_id,
+            category_id,
             description,
             image_url,
             url
@@ -35,9 +38,10 @@ export const ProductsDAO = {
         }).first()
         return result ? assembleProduct(result) : undefined
     },
-    getProducts: async ({ search, brand_id, collection_id, product_ids, url, limit, offset }: GetProductsOptions): Promise<Product[]> => {
+    getProducts: async ({ search, brand_id, category_id, collection_id, product_ids, url, limit, offset }: GetProductsOptions): Promise<Product[]> => {
         let products = productsBaseQuery()
         if (brand_id) products = products.where({ brand_id })
+        if (category_id) products = products.where({ category_id })
         if (collection_id) products = products.where((product) => product.collections.some((collection) => collection.id.eq(collection_id)))
         if (product_ids) products = products.where((product) => product.id.in(product_ids))
         if (url) products = products.where({ url })
@@ -53,12 +57,13 @@ export const ProductsDAO = {
         const results = await products.all()
         return results.map(assembleProduct)
     },
-    updateProduct: async (productId: number, { name, brand_id, description, image_url, url }: ProductData): Promise<Product | undefined> => {
+    updateProduct: async (productId: number, { name, brand_id, category_id, description, image_url, url }: ProductData): Promise<Product | undefined> => {
         const result = await productsBaseQuery().where({
             id: productId
         }).updateFirst({
             name,
             brand_id,
+            category_id,
             description,
             image_url,
             url

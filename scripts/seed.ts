@@ -18,6 +18,7 @@ type SeedCategory = {
 
 type SeedProduct = {
     brand: string,
+    category: string,
     name: string,
     description: string,
     slug: string,
@@ -78,20 +79,20 @@ const CATEGORIES: SeedCategory[] = [
 ]
 
 const PRODUCTS: SeedProduct[] = [
-    { brand: "Time Resistance", slug: "time-resistance-hamlet-bag", name: "Large Italian Leather Doctor Bag - Hamlet", image: "https://i.etsystatic.com/10661967/r/il/bc1ba0/6805357001/il_1588xN.6805357001_gf5v.jpg", description: "A large doctor bag in Italian leather with a wide frame opening and a structured body that holds its shape." },
-    { brand: "Acme Cultum", slug: "acme-cultum-double-breasted-overcoat", name: "Wool Double-Breasted Overcoat", image: "https://d3sxx0v5qcg9oj.cloudfront.net/nano-banana/b3358353-f12f-470f-a915-987ebebd5a9c.jpg?w=1200&q=75&format=webp", description: "A double-breasted wool overcoat with a long, clean line, cut to sit over a jacket or knit." },
-    { brand: "Half Work", slug: "half-work-button-wallet", name: "Leather Button Wallet", image: "https://d3sxx0v5qcg9oj.cloudfront.net/product-images/c4eb1549-6b5d-43ac-a068-616f6fb537d0.jpg?w=1200&q=75&format=webp", description: "A compact leather wallet that closes with a single button, small enough for a front pocket." },
-    { brand: "Marc Nolan", slug: "marc-nolan-calum-penny-loafer", name: "Calum Penny Loafers", image: "https://marcnolan.com/cdn/shop/files/Black_White_Calf_05.jpg?v=1749850503&width=1000", description: "Calfskin penny loafers with a classic strap across the vamp, smart enough for tailoring and easy with denim." },
-    { brand: "Cultum", slug: "cultum-pointed-collar-shirt", name: "Long Pointed Collar White Shirt", image: "https://d3sxx0v5qcg9oj.cloudfront.net/public/cropped/7828d858-f46c-4c24-86fa-a9991474423d.jpg?w=1200&q=75&format=webp", description: "A crisp white shirt with a long pointed collar that sits well open at the neck or under a coat." },
-    { brand: "Axel Arigato", slug: "axel-arigato-dice-lo-bee-bird", name: "Dice Lo Bee Bird Sneaker", image: "https://media.occtoo.com/a5fb66f4-a21f-4b8f-97f8-f0c65eaef780/84b9aeb3-6448-58d8-b730-14b457a897e8/F2528002_4.jpg?format=xl&outputFormat=webp", description: "A low-top leather sneaker on a clean cupsole, finished with the embroidered Bee Bird motif." },
-    { brand: "Thursday Boots", slug: "thursday-boots-cavalier", name: "Cavalier", image: "https://thursdayboots.com/cdn/shop/products/1024x1024-Men-Cavalier-Black-092121-3.4.jpg?v=1633034593&width=672", description: "A sleek black leather chelsea boot with elastic side panels, made to slip on and wear all season." },
-    { brand: "Craftd London", slug: "craftd-enamel-saint-christopher-gold", name: "Enamel Saint Christopher (Gold)", image: "https://craftdlondon.com/cdn/shop/files/st-christopher-gold-close_ca30b9da-47a0-4680-84a3-9dcb4853cc50.png?v=1748525491&width=1400", description: "A gold Saint Christopher pendant with an enamel face, the traditional charm for travellers." },
-    { brand: "Craftd London", slug: "craftd-classic-cuff-3mm-gold", name: "Classic Cuff 3mm (Gold)", image: "https://craftdlondon.com/cdn/shop/files/classic-band-cuff-3mm-gold.png?v=1742477126&width=1400", description: "A slim 3mm gold cuff with a smooth polished finish, easy to stack with a watch." },
-    { brand: "Craftd London", slug: "craftd-classic-cuff-5mm-gold", name: "Classic Cuff 5mm (Gold)", image: "https://craftdlondon.com/cdn/shop/files/GOLDCUFF_1.jpg?v=1712745805&width=2000", description: "A bolder 5mm gold cuff with a smooth polished finish that holds its own on the wrist." },
-    { brand: "Craftd London", slug: "craftd-crown-ring-gold", name: "Crown Ring (Gold)", image: "https://craftdlondon.com/cdn/shop/files/crown-ring-gold.png?v=1788434044&width=2000", description: "A gold ring with a crown-shaped profile, a statement piece for the little or index finger." },
-    { brand: "Craftd London", slug: "craftd-round-band-ring-5mm-gold", name: "Round Band Ring (Gold) 5mm", image: "https://craftdlondon.com/cdn/shop/files/round-band-ring-5mm-gold.png?v=1788434038&width=2000", description: "A 5mm rounded gold band with a comfortable domed profile." },
-    { brand: "Craftd London", slug: "craftd-round-band-ring-3mm-gold", name: "Round Band Ring (Gold) 3mm", image: "https://craftdlondon.com/cdn/shop/files/round-band-ring-3mm-gold.png?v=1788434151&width=2000", description: "A fine 3mm rounded gold band, minimal on its own and made for stacking." },
-    { brand: "Craftd London", slug: "craftd-figaro-bracelet-5mm-gold", name: "Figaro Bracelet (Gold) 5mm", image: "https://craftdlondon.com/cdn/shop/products/CRAFTD_03_4eeb1100-7936-4005-b432-28b788dc620a.jpg?v=1620672703&width=2200", description: "A 5mm gold Figaro chain bracelet, alternating long and short links in the classic Italian pattern." }
+    { brand: "Time Resistance", category: "Bags", slug: "time-resistance-hamlet-bag", name: "Large Italian Leather Doctor Bag - Hamlet", image: "https://i.etsystatic.com/10661967/r/il/bc1ba0/6805357001/il_1588xN.6805357001_gf5v.jpg", description: "A large doctor bag in Italian leather with a wide frame opening and a structured body that holds its shape." },
+    { brand: "Acme Cultum", category: "Coats", slug: "acme-cultum-double-breasted-overcoat", name: "Wool Double-Breasted Overcoat", image: "https://d3sxx0v5qcg9oj.cloudfront.net/nano-banana/b3358353-f12f-470f-a915-987ebebd5a9c.jpg?w=1200&q=75&format=webp", description: "A double-breasted wool overcoat with a long, clean line, cut to sit over a jacket or knit." },
+    { brand: "Half Work", category: "Wallets", slug: "half-work-button-wallet", name: "Leather Button Wallet", image: "https://d3sxx0v5qcg9oj.cloudfront.net/product-images/c4eb1549-6b5d-43ac-a068-616f6fb537d0.jpg?w=1200&q=75&format=webp", description: "A compact leather wallet that closes with a single button, small enough for a front pocket." },
+    { brand: "Marc Nolan", category: "Loafers", slug: "marc-nolan-calum-penny-loafer", name: "Calum Penny Loafers", image: "https://marcnolan.com/cdn/shop/files/Black_White_Calf_05.jpg?v=1749850503&width=1000", description: "Calfskin penny loafers with a classic strap across the vamp, smart enough for tailoring and easy with denim." },
+    { brand: "Cultum", category: "Shirts", slug: "cultum-pointed-collar-shirt", name: "Long Pointed Collar White Shirt", image: "https://d3sxx0v5qcg9oj.cloudfront.net/public/cropped/7828d858-f46c-4c24-86fa-a9991474423d.jpg?w=1200&q=75&format=webp", description: "A crisp white shirt with a long pointed collar that sits well open at the neck or under a coat." },
+    { brand: "Axel Arigato", category: "Sneakers", slug: "axel-arigato-dice-lo-bee-bird", name: "Dice Lo Bee Bird Sneaker", image: "https://media.occtoo.com/a5fb66f4-a21f-4b8f-97f8-f0c65eaef780/84b9aeb3-6448-58d8-b730-14b457a897e8/F2528002_4.jpg?format=xl&outputFormat=webp", description: "A low-top leather sneaker on a clean cupsole, finished with the embroidered Bee Bird motif." },
+    { brand: "Thursday Boots", category: "Boots", slug: "thursday-boots-cavalier", name: "Cavalier", image: "https://thursdayboots.com/cdn/shop/products/1024x1024-Men-Cavalier-Black-092121-3.4.jpg?v=1633034593&width=672", description: "A sleek black leather chelsea boot with elastic side panels, made to slip on and wear all season." },
+    { brand: "Craftd London", category: "Pendants", slug: "craftd-enamel-saint-christopher-gold", name: "Enamel Saint Christopher (Gold)", image: "https://craftdlondon.com/cdn/shop/files/st-christopher-gold-close_ca30b9da-47a0-4680-84a3-9dcb4853cc50.png?v=1748525491&width=1400", description: "A gold Saint Christopher pendant with an enamel face, the traditional charm for travellers." },
+    { brand: "Craftd London", category: "Bracelets", slug: "craftd-classic-cuff-3mm-gold", name: "Classic Cuff 3mm (Gold)", image: "https://craftdlondon.com/cdn/shop/files/classic-band-cuff-3mm-gold.png?v=1742477126&width=1400", description: "A slim 3mm gold cuff with a smooth polished finish, easy to stack with a watch." },
+    { brand: "Craftd London", category: "Bracelets", slug: "craftd-classic-cuff-5mm-gold", name: "Classic Cuff 5mm (Gold)", image: "https://craftdlondon.com/cdn/shop/files/GOLDCUFF_1.jpg?v=1712745805&width=2000", description: "A bolder 5mm gold cuff with a smooth polished finish that holds its own on the wrist." },
+    { brand: "Craftd London", category: "Rings", slug: "craftd-crown-ring-gold", name: "Crown Ring (Gold)", image: "https://craftdlondon.com/cdn/shop/files/crown-ring-gold.png?v=1788434044&width=2000", description: "A gold ring with a crown-shaped profile, a statement piece for the little or index finger." },
+    { brand: "Craftd London", category: "Rings", slug: "craftd-round-band-ring-5mm-gold", name: "Round Band Ring (Gold) 5mm", image: "https://craftdlondon.com/cdn/shop/files/round-band-ring-5mm-gold.png?v=1788434038&width=2000", description: "A 5mm rounded gold band with a comfortable domed profile." },
+    { brand: "Craftd London", category: "Rings", slug: "craftd-round-band-ring-3mm-gold", name: "Round Band Ring (Gold) 3mm", image: "https://craftdlondon.com/cdn/shop/files/round-band-ring-3mm-gold.png?v=1788434151&width=2000", description: "A fine 3mm rounded gold band, minimal on its own and made for stacking." },
+    { brand: "Craftd London", category: "Bracelets", slug: "craftd-figaro-bracelet-5mm-gold", name: "Figaro Bracelet (Gold) 5mm", image: "https://craftdlondon.com/cdn/shop/products/CRAFTD_03_4eeb1100-7936-4005-b432-28b788dc620a.jpg?v=1620672703&width=2200", description: "A 5mm gold Figaro chain bracelet, alternating long and short links in the classic Italian pattern." }
 ]
 
 const COLLECTIONS: SeedCollection[] = [
@@ -168,24 +169,26 @@ const seedBrands = async () => {
     return brandIds
 }
 
-const seedCategories = async (categories: SeedCategory[], parent_id?: number): Promise<number> => {
-    let count = 0
+const seedCategories = async (categories: SeedCategory[], parent_id?: number): Promise<Record<string, number>> => {
+    const categoryIds: Record<string, number> = {}
     for (const { name, children } of categories) {
         const category = await CategoriesDAO.createCategory({
             name,
             parent_id
         })
-        count += 1 + (children ? await seedCategories(children, category.id) : 0)
+        categoryIds[category.name] = category.id
+        if (children) Object.assign(categoryIds, await seedCategories(children, category.id))
     }
-    return count
+    return categoryIds
 }
 
-const seedProducts = async (brandIds: Record<string, number>) => {
+const seedProducts = async (brandIds: Record<string, number>, categoryIds: Record<string, number>) => {
     const productIds: Record<string, number> = {}
-    for (const { brand, slug, image, name, description } of PRODUCTS) {
+    for (const { brand, category, slug, image, name, description } of PRODUCTS) {
         const data = ProductSchemas.product.body.parse({
             name,
             brand_id: brandIds[brand],
+            category_id: categoryIds[category],
             description,
             image_url: image,
             url: `${BRANDS.find((seedBrand) => { return seedBrand.name === brand })!.url}/products/${slug}`
@@ -215,10 +218,10 @@ const seedCollections = async (productIds: Record<string, number>) => {
 const main = async () => {
     await resetRows()
     const brandIds = await seedBrands()
-    const categoryCount = await seedCategories(CATEGORIES)
-    const productIds = await seedProducts(brandIds)
+    const categoryIds = await seedCategories(CATEGORIES)
+    const productIds = await seedProducts(brandIds, categoryIds)
     await seedCollections(productIds)
-    console.log(`Seeded ${BRANDS.length} brands, ${categoryCount} categories, ${PRODUCTS.length} products, ${COLLECTIONS.length} collections`)
+    console.log(`Seeded ${BRANDS.length} brands, ${Object.keys(categoryIds).length} categories, ${PRODUCTS.length} products, ${COLLECTIONS.length} collections`)
     process.exit(0)
 }
 

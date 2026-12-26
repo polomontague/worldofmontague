@@ -21,6 +21,7 @@ model Brands {
 	id Int @id @default(autoincrement())
 	name Varchar(30)
 	url Varchar(200) @unique
+	products Products[]
 	@@map("brands")
 	@@fullTextIndex([name], name: "brands_search")
 }
@@ -31,6 +32,7 @@ model Categories {
 	parent_id Int?
 	parent Categories? @relation("CategoriesParent", fields: [parent_id], references: [id])
 	children Categories[] @relation("CategoriesParent")
+	products Products[]
 	@@map("categories")
 	@@fullTextIndex([name], name: "categories_search")
 }
@@ -39,6 +41,8 @@ model Products {
 	id Int @id @default(autoincrement())
 	brand_id Int 
 	brand Brands @relation(fields: [brand_id], references: [id])
+	category_id Int
+	category Categories @relation(fields: [category_id], references: [id])
 	collections Collections[]
 	name Varchar(200)
 	description Varchar(300)

@@ -14,12 +14,12 @@ type ProductListProps = {
 export const ProductList = ({ products }: ProductListProps) => {
     return (
         <List>
-            {products.map(({ id, name, brand, description, image_url, url }) => (
+            {products.map(({ id, name, brand, category, description, image_url, url }) => (
                 <ListItem key={id}>
                     <ImageContainer>
                         <Image url={image_url} ratio="square" />
                     </ImageContainer>
-                    <Eyebrow label="Mens / Trousers" />
+                    <Eyebrow label={category.name} />
                     <Subheading label={name} />
                     <Paragraph>{description}</Paragraph>
                     <Link route={url} newTab label="View at retailer" Icon={ArrowUpRightIcon} />

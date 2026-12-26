@@ -78,7 +78,23 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "products": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "brand_id"
+                  ]
+                },
+                "to": {
+                  "model": "Products",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "id": {
@@ -151,6 +167,21 @@
                 },
                 "to": {
                   "model": "Categories",
+                  "namespace": "public"
+                }
+              },
+              "products": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "category_id"
+                  ]
+                },
+                "to": {
+                  "model": "Products",
                   "namespace": "public"
                 }
               }
@@ -333,6 +364,13 @@
                   "kind": "scalar"
                 }
               },
+              "category_id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "description": {
                 "nullable": false,
                 "type": {
@@ -398,6 +436,22 @@
                   "namespace": "public"
                 }
               },
+              "category": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "category_id"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Categories",
+                  "namespace": "public"
+                }
+              },
               "collections": {
                 "cardinality": "N:M",
                 "on": {
@@ -431,6 +485,9 @@
               "fields": {
                 "brand_id": {
                   "column": "brand_id"
+                },
+                "category_id": {
+                  "column": "category_id"
                 },
                 "description": {
                   "column": "description"
@@ -848,6 +905,11 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
+                "category_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "description": {
                   "codecId": "sql/varchar@1",
                   "dataType": "pg/varchar",
@@ -909,6 +971,25 @@
                     "namespaceId": "public",
                     "tableName": "brands"
                   }
+                },
+                {
+                  "index": {
+                    "name": "products_category_id_idx_da7213d4"
+                  },
+                  "source": {
+                    "columns": [
+                      "category_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "products"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "categories"
+                  }
                 }
               ],
               "indexes": [
@@ -918,6 +999,14 @@
                   ],
                   "name": "products_brand_id_idx_59ec1fe6",
                   "prefix": "products_brand_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "category_id"
+                  ],
+                  "name": "products_category_id_idx_da7213d4",
+                  "prefix": "products_category_id_idx",
                   "unique": false
                 },
                 {
@@ -1069,7 +1158,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "16e5fa9dcfe29c3304ef754ae7e9b8a625563a42401180e1c6a5a6b0e68a418d"
+    "storageHash": "9d0bd46b654047a5d62cc43aab8769e74f52908e15c0c4e6a4a1a0ee25a41f10"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

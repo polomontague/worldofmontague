@@ -6,6 +6,7 @@ import { Request } from "@/lib/Request"
 import { CategoriesDAO } from "@/dao/CategoriesDAO"
 import { Auth } from "@/lib/Auth"
 import { ROLES } from "@/constants/roles"
+import { ProductsDAO } from "@/dao/ProductsDAO"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -14,6 +15,7 @@ export const POST = async (req: NextRequest) => {
         const { name, parent_id } = await Request.body(req, CategorySchemas.category.body)
         if ((await CategoriesDAO.getCategories({ name })).length) return Response.alreadyExists()
         if (parent_id && !await CategoriesDAO.getCategoryById(parent_id)) return Response.relatedNotFound()
+        if (parent_id && (await ProductsDAO.getProducts({ category_id: parent_id })).length) return Response.relatedHasChildren()
         
         const category = await CategoriesDAO.createCategory({
             name,

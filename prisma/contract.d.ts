@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'16e5fa9dcfe29c3304ef754ae7e9b8a625563a42401180e1c6a5a6b0e68a418d'>;
+  StorageHashBase<'9d0bd46b654047a5d62cc43aab8769e74f52908e15c0c4e6a4a1a0ee25a41f10'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -341,7 +341,8 @@ export namespace Models {
     id: FieldOutputTypes['public']['Brands']['id'];
     name: FieldOutputTypes['public']['Brands']['name'];
     url: FieldOutputTypes['public']['Brands']['url'];
-    readonly [RelationKeys]?: never;
+    products: public_Products[];
+    readonly [RelationKeys]?: 'products';
   };
   export type public_Categories = {
     id: FieldOutputTypes['public']['Categories']['id'];
@@ -349,7 +350,8 @@ export namespace Models {
     parent_id: FieldOutputTypes['public']['Categories']['parent_id'];
     children: public_Categories[];
     parent: public_Categories | null;
-    readonly [RelationKeys]?: 'children' | 'parent';
+    products: public_Products[];
+    readonly [RelationKeys]?: 'children' | 'parent' | 'products';
   };
   export type public_Collections = {
     description: FieldOutputTypes['public']['Collections']['description'];
@@ -368,14 +370,16 @@ export namespace Models {
   };
   export type public_Products = {
     brand_id: FieldOutputTypes['public']['Products']['brand_id'];
+    category_id: FieldOutputTypes['public']['Products']['category_id'];
     description: FieldOutputTypes['public']['Products']['description'];
     id: FieldOutputTypes['public']['Products']['id'];
     image_url: FieldOutputTypes['public']['Products']['image_url'];
     name: FieldOutputTypes['public']['Products']['name'];
     url: FieldOutputTypes['public']['Products']['url'];
     brand: public_Brands;
+    category: public_Categories;
     collections: public_Collections[];
-    readonly [RelationKeys]?: 'brand' | 'collections';
+    readonly [RelationKeys]?: 'brand' | 'category' | 'collections';
   };
   export type public_User = {
     email: FieldOutputTypes['public']['User']['email'];
@@ -640,6 +644,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly category_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly description: {
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
@@ -689,6 +699,12 @@ type ContractBase = Omit<
                   readonly unique: false;
                 },
                 {
+                  readonly name: 'products_category_id_idx_da7213d4';
+                  readonly prefix: 'products_category_id_idx';
+                  readonly columns: readonly ['category_id'];
+                  readonly unique: false;
+                },
+                {
                   readonly name: 'products_search_139e2a64';
                   readonly prefix: 'products_search';
                   readonly columns: readonly ['name'];
@@ -710,6 +726,18 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'brands';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'products';
+                    readonly columns: readonly ['category_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'categories';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -846,7 +874,19 @@ type ContractBase = Omit<
                 };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly products: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Products';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['brand_id'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'brands';
               readonly namespaceId: 'public';
@@ -898,6 +938,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['parent_id'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly products: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Products';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['category_id'];
                 };
               };
             };
@@ -1025,6 +1076,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly category_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly description: {
                 readonly nullable: false;
                 readonly type: {
@@ -1075,6 +1130,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly category: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Categories';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['category_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
               readonly collections: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1099,6 +1166,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly brand_id: { readonly column: 'brand_id' };
+                readonly category_id: { readonly column: 'category_id' };
                 readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly image_url: { readonly column: 'image_url' };

@@ -6,6 +6,7 @@ import { Request } from "@/lib/Request"
 import { Response } from "@/lib/Response"
 import { CategorySchemas } from "@/schemas/categories"
 import { NextRequest } from "next/server"
+import { ProductsDAO } from "@/dao/ProductsDAO"
 
 export const GET = async (req: NextRequest, props: {
     params: Promise<{ category_id: string}>
@@ -39,6 +40,7 @@ export const PUT = async (req: NextRequest, props: {
         const existingCategory = existingCategories.length ? existingCategories[0] : undefined
         if (existingCategory && existingCategory.id !== category_id) return Response.alreadyExists()
         if (parent_id && !await CategoriesDAO.getCategoryById(parent_id)) return Response.relatedNotFound()
+        if (parent_id && (await ProductsDAO.getProducts({ category_id: parent_id })).length) return Response.relatedHasChildren()
 
         const category = await CategoriesDAO.updateCategory(category_id, {
             name,

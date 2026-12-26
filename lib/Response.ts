@@ -132,6 +132,14 @@ export const Response = {
             status: 409
         })
     },
+    relatedHasChildren: () => {
+        return response({
+            type: "error",
+            code: "RELATED_RESOURCE_HAS_CHILDREN",
+            message: "Related Resource Has Children",
+            status: 409
+        })
+    },
     validationError: (fields: Record<string, string>) => {
         return response({
             type: "error",
