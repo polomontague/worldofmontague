@@ -1,13 +1,14 @@
+import { ReactNode } from "react"
 import styled from "styled-components"
 
 type SubheadingProps = {
-    label: string
+    children: ReactNode
 }
 
-export const Subheading = ({ label }: SubheadingProps) => {
+export const Subheading = ({ children }: SubheadingProps) => {
     return (
         <H3>
-            {label}
+            {children}
         </H3>
     )
 }

@@ -20,7 +20,7 @@ export const ProductList = ({ products }: ProductListProps) => {
                         <Image url={image_url} ratio="square" />
                     </ImageContainer>
                     <Eyebrow label={category.name} />
-                    <Subheading label={name} />
+                    <Subheading>{name}</Subheading>
                     <Paragraph>{description}</Paragraph>
                     <Link route={url} newTab label="View at retailer" Icon={ArrowUpRightIcon} />
                 </ListItem>
