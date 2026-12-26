@@ -4,6 +4,9 @@ import { COLUMN_LENGTHS } from "@/constants/column-lengths"
 
 export const CategorySchemas = {
     category: {
+        params: z.object({
+            category_id: z.coerce.number("category_id must be a number").min(1, "category_id must be 1 or greater")
+        }),
         body: z.object({
             name: z.string("name must be a string").trim().min(1, "name must be 1 or more characters").max(COLUMN_LENGTHS.categories.name, `name must be ${COLUMN_LENGTHS.categories.name} or fewer characters`),
             parent_id: z.number("parent_id must be a number").min(1, "parent_id must be 1 or greater").optional()
