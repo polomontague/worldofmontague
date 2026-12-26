@@ -30,7 +30,8 @@
 	--very-small-font-size: 10px;
 	--small-font-size: 12px;
 	--normal-font-size: 14px;
-	--heading-font-size: 56px;
+	--title-font-size: 56px;
+	--subheading-font-size: 24px;
     --normal-letter-spacing: 0.1em;
     --large-line-height: 1.8;
 
@@ -38,7 +39,7 @@
 	--sidebar-width: 300px; /* Width of the sidebar in desktop view */
 	--border-radius: 2px; /* Border Radius for inputs */
 	--border-radius-large: 12px;
-	--spacing-very-small: 4px;
+	--very-small-spacing: 4px;
 	--small-spacing: 8px; /* General spacing between objects */
 	--medium-spacing: 16px;
 	--large-spacing: 24px;
@@ -46,7 +47,6 @@
 	--inner-field-size: 24px;
 	--border-width: 1px;
 	--button-font-size: 11px;
-	--icon-size: 14px;
 	--alert-width: 220px;
 	--spinner-size: 18px;
     --main-navigation-button-height: 65px;

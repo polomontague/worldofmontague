@@ -1,20 +1,21 @@
 import styled from "styled-components"
 
-type HeadingProps = {
+type SubheadingProps = {
     label: string
 }
 
-export const Heading = ({ label }: HeadingProps) => {
+export const Subheading = ({ label }: SubheadingProps) => {
     return (
-        <H1>{label}</H1>
+        <H3>
+            {label}
+        </H3>
     )
 }
 
-const H1 = styled.h1`
+const H3 = styled.h3`
     font-family: var(--serif);
-    font-size: var(--heading-font-size);
+    font-size: var(--subheading-font-size);
     color: var(--white);
-    line-height: 1;
     text-transform: capitalize;
     margin-bottom: var(--small-spacing);
 `

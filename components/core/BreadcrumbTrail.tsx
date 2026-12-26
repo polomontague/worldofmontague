@@ -1,5 +1,6 @@
 import styled from "styled-components"
 import NextLink from "next/link"
+import { Fragment } from "react"
 
 export type Crumb = {
     route?: string,
@@ -14,7 +15,7 @@ export const BreadcrumbTrail = ({ crumbs }: BreadcrumbTrailProps) => {
     return (
         <Background>
             {crumbs.map(({ route, label }, i) => (
-                <>
+                <Fragment key={label}>
                     {route ? (
                         <Link href={route}>
                             {label}
@@ -25,7 +26,7 @@ export const BreadcrumbTrail = ({ crumbs }: BreadcrumbTrailProps) => {
                     {i < crumbs.length - 1 ? (
                         <Label>/</Label>
                     ) : null}
-                </>
+                </Fragment>
             ))}
         </Background>
     )

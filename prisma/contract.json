@@ -8,6 +8,10 @@
       "model": "Brands",
       "namespace": "public"
     },
+    "categories": {
+      "model": "Categories",
+      "namespace": "public"
+    },
     "collections": {
       "model": "Collections",
       "namespace": "public"
@@ -89,6 +93,82 @@
               },
               "namespaceId": "public",
               "table": "brands"
+            }
+          },
+          "Categories": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 30
+                  }
+                }
+              },
+              "parent_id": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "children": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "parent_id"
+                  ]
+                },
+                "to": {
+                  "model": "Categories",
+                  "namespace": "public"
+                }
+              },
+              "parent": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "parent_id"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Categories",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "id"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "parent_id": {
+                  "column": "parent_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "categories"
             }
           },
           "Collections": {
@@ -531,6 +611,86 @@
                 }
               ]
             },
+            "categories": {
+              "columns": {
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 30
+                  }
+                },
+                "parent_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "categories_parent_id_idx_ab33b399"
+                  },
+                  "source": {
+                    "columns": [
+                      "parent_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "categories"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "categories"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "parent_id"
+                  ],
+                  "name": "categories_parent_id_idx_ab33b399",
+                  "prefix": "categories_parent_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "name"
+                  ],
+                  "name": "categories_search_139e2a64",
+                  "options": {
+                    "language": "english",
+                    "weightGroups": [
+                      [
+                        "name"
+                      ]
+                    ]
+                  },
+                  "prefix": "categories_search",
+                  "type": "fullText",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "collections": {
               "columns": {
                 "description": {
@@ -903,7 +1063,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b591499c6303d0b62df90857580ab715642463b463d90a9e83cc9de96d281e41"
+    "storageHash": "6c35256b0d8c9f5c1b99a6318e20a400f99a29572d85bc79efa73d22d6ad689d"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

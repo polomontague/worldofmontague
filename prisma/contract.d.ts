@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'b591499c6303d0b62df90857580ab715642463b463d90a9e83cc9de96d281e41'>;
+  StorageHashBase<'6c35256b0d8c9f5c1b99a6318e20a400f99a29572d85bc79efa73d22d6ad689d'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -343,6 +343,14 @@ export namespace Models {
     url: FieldOutputTypes['public']['Brands']['url'];
     readonly [RelationKeys]?: never;
   };
+  export type public_Categories = {
+    id: FieldOutputTypes['public']['Categories']['id'];
+    name: FieldOutputTypes['public']['Categories']['name'];
+    parent_id: FieldOutputTypes['public']['Categories']['parent_id'];
+    children: public_Categories[];
+    parent: public_Categories | null;
+    readonly [RelationKeys]?: 'children' | 'parent';
+  };
   export type public_Collections = {
     description: FieldOutputTypes['public']['Collections']['description'];
     id: FieldOutputTypes['public']['Collections']['id'];
@@ -383,6 +391,7 @@ export namespace Models {
 export declare const models: {
   public: {
     Brands: Models.public_Brands;
+    Categories: Models.public_Categories;
     Collections: Models.public_Collections;
     CollectionsProducts: Models.public_CollectionsProducts;
     Products: Models.public_Products;
@@ -451,6 +460,68 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [];
+            };
+            readonly categories: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 30 };
+                  readonly many: false;
+                };
+                readonly parent_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'categories_parent_id_idx_ab33b399';
+                  readonly prefix: 'categories_parent_id_idx';
+                  readonly columns: readonly ['parent_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'categories_search_139e2a64';
+                  readonly prefix: 'categories_search';
+                  readonly columns: readonly ['name'];
+                  readonly unique: false;
+                  readonly type: 'fullText';
+                  readonly options: {
+                    readonly language: 'english';
+                    readonly weightGroups: readonly [readonly ['name']];
+                  };
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'categories';
+                    readonly columns: readonly ['parent_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'categories';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly collections: {
               columns: {
@@ -733,6 +804,10 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly brands: { readonly namespace: 'public' & NamespaceId; readonly model: 'Brands' };
+    readonly categories: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Categories';
+    };
     readonly collections: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Collections';
@@ -779,6 +854,60 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
                 readonly url: { readonly column: 'url' };
+              };
+            };
+          };
+          readonly Categories: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 30 };
+                };
+              };
+              readonly parent_id: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly children: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Categories';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['parent_id'];
+                };
+              };
+              readonly parent: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Categories';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['parent_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'categories';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly parent_id: { readonly column: 'parent_id' };
               };
             };
           };

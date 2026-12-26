@@ -1,6 +1,6 @@
 import styled from "styled-components"
 import { BreadcrumbTrail, Crumb } from "./BreadcrumbTrail"
-import { Heading } from "../core/Heading"
+import { Title } from "./Title"
 import { Paragraph } from "../core/Paragraph"
 
 type PageHeaderProps = {
@@ -13,13 +13,14 @@ export const PageHeader = ({ breadcrumbs, heading, description }: PageHeaderProp
     return (
         <Header>
             <BreadcrumbTrail crumbs={breadcrumbs} />
-            <Heading label={heading} />
-            <Paragraph>{description}</Paragraph>
+            <Title label={heading} />
+            <Paragraph noSpacing>{description}</Paragraph>
         </Header>
     )
 }
 
 const Header = styled.header`
     padding-bottom: var(--large-spacing);
+    margin-bottom: var(--medium-spacing);
     border-bottom: var(--border-width) solid var(--dark-grey);
 `

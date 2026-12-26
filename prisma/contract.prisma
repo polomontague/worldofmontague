@@ -25,6 +25,16 @@ model Brands {
 	@@fullTextIndex([name], name: "brands_search")
 }
 
+model Categories {
+	id Int @id @default(autoincrement())
+	name Varchar(30)
+	parent_id Int?
+	parent Categories? @relation("CategoriesParent", fields: [parent_id], references: [id])
+	children Categories[] @relation("CategoriesParent")
+	@@map("categories")
+	@@fullTextIndex([name], name: "categories_search")
+}
+
 model Products {
 	id Int @id @default(autoincrement())
 	brand_id Int 
