@@ -4,6 +4,28 @@ import { Response } from "@/lib/Response"
 import { CategorySchemas } from "@/schemas/categories"
 import { Request } from "@/lib/Request"
 import { CategoriesDAO } from "@/dao/CategoriesDAO"
+import { Auth } from "@/lib/Auth"
+import { ROLES } from "@/constants/roles"
+
+export const POST = async (req: NextRequest) => {
+    try {
+        const user = await Auth.authenticate(req)
+        if (user.role !== ROLES.admin) return Response.forbidden()
+        const { name, parent_id } = await Request.body(req, CategorySchemas.category.body)
+        if ((await CategoriesDAO.getCategories({ name })).length) return Response.alreadyExists()
+        if (parent_id && !await CategoriesDAO.getCategoryById(parent_id)) return Response.relatedNotFound()
+        
+        const category = await CategoriesDAO.createCategory({
+            name,
+            parent_id
+        })
+
+        return Response.created({ category })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}
 
 export const GET = async (req: NextRequest) => {
     try {

@@ -41,7 +41,7 @@ export const POST = async (req: NextRequest, props: {
         const product_ids = collectionProducts.map((collectionProduct) => collectionProduct.product_id)
         if (!await CollectionsDAO.getCollectionById(collection_id)) return Response.notFound()
         const products = await ProductsDAO.getProducts({ product_ids })
-        if (products.length !== product_ids.length) return Response.childNotFound()
+        if (products.length !== product_ids.length) return Response.relatedNotFound()
         const existingProducts = await ProductsDAO.getProducts({ collection_id, product_ids })
         const existingProductIds = existingProducts.map((product) => product.id)
         const newProducts = collectionProducts.filter((collectionProduct) => !existingProductIds.includes(collectionProduct.product_id)).map(({ product_id, description }) => ({

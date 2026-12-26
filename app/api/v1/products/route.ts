@@ -17,7 +17,7 @@ export const POST = async (req: NextRequest) => {
         const existingProduct = products.length ? products[0] : undefined
         if (existingProduct) return Response.alreadyExists()
         const brand = await BrandsDAO.getBrandById(brand_id)
-        if (!brand) return Response.childNotFound("Brand Does Not Exist")
+        if (!brand) return Response.relatedNotFound()
         
         const product = await ProductsDAO.createProduct({
             name,

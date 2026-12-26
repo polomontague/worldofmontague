@@ -37,7 +37,7 @@ export const PUT = async (req: NextRequest, props: {
         const existingProduct = products.length ? products[0] : undefined
         if (existingProduct && existingProduct.id !== product_id) return Response.alreadyExists()
         const brand = await BrandsDAO.getBrandById(brand_id)
-        if (!brand) return Response.childNotFound("Brand Does Not Exist")
+        if (!brand) return Response.relatedNotFound()
 
         const product = await ProductsDAO.updateProduct(product_id, {
             name,

@@ -1,6 +1,6 @@
 import { contract } from "@/prisma/db"
 
-const { users, brands, products, collections, collections_products } = contract.storage.namespaces.public.entries.table
+const { users, brands, categories, products, collections, collections_products } = contract.storage.namespaces.public.entries.table
 
 export const COLUMN_LENGTHS = {
     users: {
@@ -11,6 +11,9 @@ export const COLUMN_LENGTHS = {
     brands: {
         name: brands.columns.name.typeParams.length,
         url: brands.columns.url.typeParams.length
+    },
+    categories: {
+        name: categories.columns.name.typeParams.length
     },
     products: {
         name: products.columns.name.typeParams.length,

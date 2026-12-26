@@ -18,7 +18,7 @@ export const DELETE = async (req: NextRequest, props: {
         if (!await CollectionsDAO.getCollectionById(collection_id)) return Response.notFound()
         const products = await ProductsDAO.getProducts({ collection_id, product_ids: [product_id] })
         const product = products.length ? products[0] : undefined
-        if (!product) return Response.childNotFound()
+        if (!product) return Response.relatedNotFound()
 
         await CollectionsDAO.removeProducts(collection_id, [product_id])
 

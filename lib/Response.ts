@@ -60,11 +60,11 @@ export const Response = {
             status: 400
         })
     },
-    unauthorized: (message: string = "Unauthorized") => {
+    unauthorized: () => {
         return response({
             type: "error",
             code: "UNAUTHORIZED",
-            message,
+            message: "Unauthorized",
             status: 401
         })
     },
@@ -84,19 +84,19 @@ export const Response = {
             status: 403
         })
     },
-    notFound: (message: string = "Resource Not Found") => {
+    notFound: () => {
         return response({
             type: "error",
             code: "NOT_FOUND",
-            message,
+            message: "Resource Not Found",
             status: 404
         })
     },
-    childNotFound: (message: string = "Child Resource Not Found") => {
+    relatedNotFound: () => {
         return response({
             type: "error",
-            code: "CHILD_NOT_FOUND",
-            message,
+            code: "RELATED_RESOURCE_NOT_FOUND",
+            message: "Related Resource Not Found",
             status: 404
         })
     },
