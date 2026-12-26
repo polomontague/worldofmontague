@@ -4,5 +4,6 @@ export const ROUTES = {
     brand: (slug: string) => `/brands/${slug}`,
     home: "/",
     browse: "/browse",
-    account: "/account"
+    account: "/account",
+    edit: (slug: string) => `/edits/${slug}`
 }

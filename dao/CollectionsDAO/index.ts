@@ -4,7 +4,7 @@ import { Collection } from "@/types/Collection"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
 import { db } from "@/prisma/db"
 
-type CollectionData = Omit<Collection, "id" | "slug">
+type CollectionData = Omit<Collection, "id" | "slug" | "image_url">
 
 type CollectionProductData = {
     productId: number,

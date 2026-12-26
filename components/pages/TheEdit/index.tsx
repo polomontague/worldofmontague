@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/core/PageHeader"
+import { Collections } from "./Collections"
 
 export const TheEdit = () => {
     return (
@@ -10,6 +11,7 @@ export const TheEdit = () => {
                 heading="The Edit"
                 description="The latest edit, and an archive of every collection that came before it."
             />
+            <Collections />
         </div>
     )
 }
