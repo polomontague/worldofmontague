@@ -51,3 +51,22 @@ export const PUT = async (req: NextRequest, props: {
         return Response.internalServerError()
     }
 }
+
+export const DELETE = async (req: NextRequest, props: {
+    params: Promise<{ category_id: string}>
+}) => {
+    try {
+        const user = await Auth.authenticate(req)
+        if (user.role !== ROLES.admin) return Response.forbidden()
+        const { category_id } = await Request.params(props, CategorySchemas.category.params)
+        if ((await CategoriesDAO.getCategories({ parent_id: category_id })).length) return Response.hasChildren()
+
+        const category = await CategoriesDAO.deleteCategory(category_id)
+        if (!category) return Response.notFound()
+
+        return Response.ok({ category })
+    } catch (err) {
+        if (err instanceof HttpError) return err.response
+        return Response.internalServerError()
+    }
+}

@@ -8,6 +8,7 @@ type CategoryData = Omit<Category, "id" | "slug">
 type GetCategoriesOptions = {
     search?: string,
     name?: string,
+    parent_id?: number,
     limit?: number,
     offset?: number
 }
@@ -26,10 +27,11 @@ export const CategoriesDAO = {
         }).first()
         return result ? assembleCategory(result) : undefined
     },
-    getCategories: async ({ search, name, limit, offset }: GetCategoriesOptions): Promise<Category[]> => {
+    getCategories: async ({ search, name, parent_id, limit, offset }: GetCategoriesOptions): Promise<Category[]> => {
         let query = categoriesBaseQuery()
         if (search) query = query.using.categories_search(websearchToTsquery(search))
         if (name) query = query.where({ name })
+        if (parent_id) query = query.where({ parent_id })
         if (limit) query = query.limit(limit)
         if (offset) query = query.offset(offset)
         const results = await query.all()
