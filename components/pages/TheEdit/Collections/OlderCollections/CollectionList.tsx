@@ -5,6 +5,8 @@ import { Subheading } from "@/components/core/Subheading"
 import { Eyebrow } from "@/components/core/Eyebrow"
 import { Paragraph } from "@/components/core/Paragraph"
 import { ArrowRightIcon } from "@phosphor-icons/react"
+import Link from "next/link"
+import { ROUTES } from "@/constants/routes"
 
 type CollectionListProps = {
     collections: Collection[]
@@ -23,7 +25,9 @@ export const CollectionList = ({ collections }: CollectionListProps) => {
                         <Subheading>{name}</Subheading>
                         <Paragraph noSpacing>{description}</Paragraph>
                     </InfoContainer>
-                    <Arrow />
+                    <Link href={ROUTES.edit(slug)}>
+                        <Arrow />
+                    </Link>
                 </ListItem>
             ))}
         </List>

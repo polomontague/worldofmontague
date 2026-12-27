@@ -31,9 +31,11 @@
 	--small-font-size: 12px;
 	--normal-font-size: 14px;
 	--title-font-size: 56px;
+	--heading-font-size: 36px;
 	--subheading-font-size: 24px;
+	--minor-heading-font-size: 20px;
     --normal-letter-spacing: 0.1em;
-    --large-line-height: 1.8;
+    --large-line-height: 1.5;
 
 	/* Sizes */
 	--sidebar-width: 300px; /* Width of the sidebar in desktop view */

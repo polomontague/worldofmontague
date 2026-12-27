@@ -1,4 +1,5 @@
 "use client"
+import { Suspense } from "react"
 import styled from "styled-components"
 import Link from "next/link"
 import { ROUTES } from "@/constants/routes"
@@ -9,8 +10,11 @@ type Item = {
     label: string
 }
 
-export const MainNavigation = () => {
-    const pathname = usePathname()
+type NavigationItemsProps = {
+    pathname?: string
+}
+
+const NavigationItems = ({ pathname = "" }: NavigationItemsProps) => {
     const items: Item[] = [
         { route: ROUTES.home, label: "The Edit" },
         { route: ROUTES.browse, label: "Browse" }
@@ -32,6 +36,22 @@ export const MainNavigation = () => {
                 ))}
             </List>
         </Navigation>
+    )
+}
+
+const CurrentNavigationItems = () => {
+    const pathname = usePathname()
+
+    return (
+        <NavigationItems pathname={pathname} />
+    )
+}
+
+export const MainNavigation = () => {
+    return (
+        <Suspense fallback={<NavigationItems />}>
+            <CurrentNavigationItems />
+        </Suspense>
     )
 }
 
