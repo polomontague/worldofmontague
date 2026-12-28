@@ -56,8 +56,9 @@ export const DELETE = async (req: NextRequest, props: {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
         const { collection_id } = await Request.params(props, CollectionSchemas.collection.params)
-        const products = await ProductsDAO.getProducts({ collection_id, limit: 1 })
+        const products = await ProductsDAO.getProducts({ collection_id })
         if (products.length) return Response.hasChildren()
+        
         const collection = await CollectionsDAO.deleteCollection(collection_id)
         if (!collection) return Response.notFound()
 

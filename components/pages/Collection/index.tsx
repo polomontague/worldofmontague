@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/core/Eyebrow"
 import { Paragraph } from "@/components/core/Paragraph"
 import { Product } from "@/types/Product"
 import { ProductList } from "./ProductList"
+import { PageFooter } from "@/components/core/PageFooter"
 
 type CollectionProps = {
     collection: CollectionType,
@@ -29,6 +30,7 @@ export const Collection = ({ collection, products }: CollectionProps) => {
                 </Paragraph>
                 <ProductList products={products} />
             </section>
+            <PageFooter />
         </article>
     )
 }
