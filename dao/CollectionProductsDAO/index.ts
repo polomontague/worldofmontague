@@ -34,5 +34,21 @@ export const CollectionProductsDAO = {
         if (offset) query = query.offset(offset)
         const results = await query.all()
         return results.map(assembleCollectionProduct)
+    },
+    updateDescription: async (collectionId: number, productId: number, description: string): Promise<CollectionProduct | undefined> => {
+        const result = await collectionProductsBaseQuery().where({
+            collection_id: collectionId,
+            product_id: productId
+        }).updateFirst({
+            description
+        })
+        return result ? assembleCollectionProduct(result) : undefined
+    },
+    deleteCollectionProduct: async (collectionId: number, productId: number): Promise<CollectionProduct | undefined> => {
+        const result = await collectionProductsBaseQuery().where({
+            collection_id: collectionId,
+            product_id: productId
+        }).deleteFirst()
+        return result ? assembleCollectionProduct(result) : undefined
     }
 }
