@@ -2,14 +2,8 @@ import { collectionsBaseQuery } from "./collectionsBaseQuery"
 import { assembleCollection } from "./assembleCollection"
 import { Collection } from "@/types/Collection"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
-import { db } from "@/prisma/db"
 
 type CollectionData = Omit<Collection, "id" | "slug" | "image_url">
-
-type CollectionProductData = {
-    productId: number,
-    description: string
-}
 
 type GetCollectionsOptions = {
     search?: string,
@@ -41,28 +35,12 @@ export const CollectionsDAO = {
         const results = await query.all()
         return results.map(assembleCollection)
     },
-    updateCollection: async (collectionId: number, { name }: CollectionData): Promise<Collection | undefined> => {
-        const result = await collectionsBaseQuery().where({
-            id: collectionId
-        }).updateFirst({ name })
-        return result ? assembleCollection(result) : undefined
-    },
-    addProducts: async (collectionId: number, products: CollectionProductData[]): Promise<Collection | undefined> => {
-        await db.orm.public.CollectionsProducts.createAndCount(products.map(({ productId, description }) => ({
-            collection_id: collectionId,
-            product_id: productId,
-            description
-        })))
-        const result = await collectionsBaseQuery().where({
-            id: collectionId
-        }).first()
-        return result ? assembleCollection(result) : undefined
-    },
-    removeProducts: async (collectionId: number, productIds: number[]): Promise<Collection | undefined> => {
+    updateCollection: async (collectionId: number, { name, description }: CollectionData): Promise<Collection | undefined> => {
         const result = await collectionsBaseQuery().where({
             id: collectionId
         }).updateFirst({
-            products: (products) => products.disconnect(productIds.map((id) => ({ id })))
+            name,
+            description
         })
         return result ? assembleCollection(result) : undefined
     },

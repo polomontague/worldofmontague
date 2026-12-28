@@ -1,0 +1,237 @@
+[
+  {
+    "id": "dropIndex.collections.collections_search_139e2a64",
+    "label": "Drop index \"collections_search_139e2a64\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "collections_search_139e2a64",
+        "table": "collections"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"collections_search_139e2a64\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"collections_search_139e2a64\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"collections_search_139e2a64\"",
+        "sql": "DROP INDEX \"public\".\"collections_search_139e2a64\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"collections_search_139e2a64\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"collections_search_139e2a64\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.products.products_search_139e2a64",
+    "label": "Drop index \"products_search_139e2a64\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "products_search_139e2a64",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"products_search_139e2a64\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"products_search_139e2a64\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"products_search_139e2a64\"",
+        "sql": "DROP INDEX \"public\".\"products_search_139e2a64\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"products_search_139e2a64\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_139e2a64\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"products_search_139e2a64\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.collections.collections_search_c940d495",
+    "label": "Create index \"collections_search_c940d495\" on \"collections\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "collections_search_c940d495",
+        "table": "collections"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"collections_search_c940d495\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_search_c940d495\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"collections_search_c940d495\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"collections_search_c940d495\"",
+        "sql": "CREATE INDEX \"collections_search_c940d495\" ON \"public\".\"collections\" USING \"gin\" ((setweight(to_tsvector('english', coalesce(\"name\", '')), 'A') || setweight(to_tsvector('english', coalesce(\"description\", '')), 'B')))",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"collections_search_c940d495\" exists on \"collections\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"collections_search_c940d495\"",
+          "i",
+          "I",
+          "\"public\".\"collections\"",
+          "gin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.collections_products.collections_products_search_e7ba5661",
+    "label": "Create index \"collections_products_search_e7ba5661\" on \"collections_products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "collections_products_search_e7ba5661",
+        "table": "collections_products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"collections_products_search_e7ba5661\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_search_e7ba5661\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"collections_products_search_e7ba5661\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"collections_products_search_e7ba5661\"",
+        "sql": "CREATE INDEX \"collections_products_search_e7ba5661\" ON \"public\".\"collections_products\" USING \"gin\" (to_tsvector('english', \"description\"))",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"collections_products_search_e7ba5661\" exists on \"collections_products\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"collections_products_search_e7ba5661\"",
+          "i",
+          "I",
+          "\"public\".\"collections_products\"",
+          "gin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.products.products_search_c940d495",
+    "label": "Create index \"products_search_c940d495\" on \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "products_search_c940d495",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"products_search_c940d495\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_c940d495\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"products_search_c940d495\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"products_search_c940d495\"",
+        "sql": "CREATE INDEX \"products_search_c940d495\" ON \"public\".\"products\" USING \"gin\" ((setweight(to_tsvector('english', coalesce(\"name\", '')), 'A') || setweight(to_tsvector('english', coalesce(\"description\", '')), 'B')))",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"products_search_c940d495\" exists on \"products\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"products_search_c940d495\"",
+          "i",
+          "I",
+          "\"public\".\"products\"",
+          "gin"
+        ]
+      }
+    ]
+  }
+]

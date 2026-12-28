@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9d0bd46b654047a5d62cc43aab8769e74f52908e15c0c4e6a4a1a0ee25a41f10'>;
+  StorageHashBase<'e7c6a8aa89a1dd676e758d33cc255688f1df2736c75434126d8e220542b88489'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -558,14 +558,14 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'collections_search_139e2a64';
+                  readonly name: 'collections_search_c940d495';
                   readonly prefix: 'collections_search';
-                  readonly columns: readonly ['name'];
+                  readonly columns: readonly ['name', 'description'];
                   readonly unique: false;
                   readonly type: 'fullText';
                   readonly options: {
                     readonly language: 'english';
-                    readonly weightGroups: readonly [readonly ['name']];
+                    readonly weightGroups: readonly [readonly ['name'], readonly ['description']];
                   };
                 },
               ];
@@ -607,6 +607,17 @@ type ContractBase = Omit<
                   readonly prefix: 'collections_products_product_id_idx';
                   readonly columns: readonly ['product_id'];
                   readonly unique: false;
+                },
+                {
+                  readonly name: 'collections_products_search_e7ba5661';
+                  readonly prefix: 'collections_products_search';
+                  readonly columns: readonly ['description'];
+                  readonly unique: false;
+                  readonly type: 'fullText';
+                  readonly options: {
+                    readonly language: 'english';
+                    readonly weightGroups: readonly [readonly ['description']];
+                  };
                 },
               ];
               foreignKeys: readonly [
@@ -705,14 +716,14 @@ type ContractBase = Omit<
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'products_search_139e2a64';
+                  readonly name: 'products_search_c940d495';
                   readonly prefix: 'products_search';
-                  readonly columns: readonly ['name'];
+                  readonly columns: readonly ['name', 'description'];
                   readonly unique: false;
                   readonly type: 'fullText';
                   readonly options: {
                     readonly language: 'english';
-                    readonly weightGroups: readonly [readonly ['name']];
+                    readonly weightGroups: readonly [readonly ['name'], readonly ['description']];
                   };
                 },
               ];

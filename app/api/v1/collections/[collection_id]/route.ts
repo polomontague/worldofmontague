@@ -1,6 +1,5 @@
 import { ROLES } from "@/constants/roles"
 import { CollectionsDAO } from "@/dao/CollectionsDAO"
-import { ProductsDAO } from "@/dao/ProductsDAO"
 import { Auth } from "@/lib/Auth"
 import { HttpError } from "@/lib/HttpError"
 import { Request } from "@/lib/Request"
@@ -8,6 +7,7 @@ import { Response } from "@/lib/Response"
 import { CollectionSchemas } from "@/schemas/collections"
 import { NextRequest } from "next/server"
 import { Errors } from "@/lib/Errors"
+import { CollectionProductsDAO } from "@/dao/CollectionProductsDAO"
 
 export const GET = async (req: NextRequest, props: {
     params: Promise<{ collection_id: string }>
@@ -59,7 +59,7 @@ export const DELETE = async (req: NextRequest, props: {
         const user = await Auth.authenticate(req)
         if (user.role !== ROLES.admin) return Response.forbidden()
         const { collection_id } = await Request.params(props, CollectionSchemas.collection.params)
-        const products = await ProductsDAO.getProducts({ collection_id })
+        const products = await CollectionProductsDAO.getCollectionProducts({ collection_id })
         if (products.length) return Response.hasChildren()
         
         const collection = await CollectionsDAO.deleteCollection(collection_id)

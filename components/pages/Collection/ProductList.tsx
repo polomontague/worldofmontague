@@ -1,4 +1,4 @@
-import { Product } from "@/types/Product"
+import { CollectionProduct } from "@/types/CollectionProduct"
 import styled from "styled-components"
 import { Image } from "@/components/core/Image"
 import { Eyebrow } from "@/components/core/Eyebrow"
@@ -8,20 +8,20 @@ import { MinorHeading } from "@/components/core/MinorHeading"
 import { MicroCopy } from "@/components/core/MicroCopy"
 
 type ProductListProps = {
-    products: Product[]
+    products: CollectionProduct[]
 }
 
 export const ProductList = ({ products }: ProductListProps) => {
     return (
         <List>
-            {products.map(({ id, slug, name, description, image_url, url }, i) => (
-                <ListItem key={id}>
-                    <Image url={image_url} ratio="square" />
+            {products.map(({ product, description }, i) => (
+                <ListItem key={product.id}>
+                    <Image url={product.image_url} ratio="square" />
                     <Info>
                         <Eyebrow label={`Pick ${(i + 1).toString().padStart(2, "0")}`} />
-                        <MinorHeading>{name}</MinorHeading>
+                        <MinorHeading>{product.name}</MinorHeading>
                         <MicroCopy>{description}</MicroCopy>
-                        <Link route={url} newTab label="View at retailer" Icon={ArrowUpRightIcon} />
+                        <Link route={product.url} newTab label="View at retailer" Icon={ArrowUpRightIcon} />
                     </Info>
                 </ListItem>
             ))}

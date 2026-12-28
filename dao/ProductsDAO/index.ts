@@ -13,8 +13,6 @@ type GetProductsOptions = {
     search?: string,
     brand_id?: number,
     category_id?: number,
-    collection_id?: number,
-    product_ids?: number[],
     url?: string,
     limit?: number,
     offset?: number
@@ -38,12 +36,10 @@ export const ProductsDAO = {
         }).first()
         return result ? assembleProduct(result) : undefined
     },
-    getProducts: async ({ search, brand_id, category_id, collection_id, product_ids, url, limit, offset }: GetProductsOptions): Promise<Product[]> => {
+    getProducts: async ({ search, brand_id, category_id, url, limit, offset }: GetProductsOptions): Promise<Product[]> => {
         let products = productsBaseQuery()
         if (brand_id) products = products.where({ brand_id })
         if (category_id) products = products.where({ category_id })
-        if (collection_id) products = products.where((product) => product.collections.some((collection) => collection.id.eq(collection_id)))
-        if (product_ids) products = products.where((product) => product.id.in(product_ids))
         if (url) products = products.where({ url })
         if (search) {
             const query = websearchToTsquery(search)

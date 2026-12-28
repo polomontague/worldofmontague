@@ -786,14 +786,18 @@
               "indexes": [
                 {
                   "columns": [
-                    "name"
+                    "name",
+                    "description"
                   ],
-                  "name": "collections_search_139e2a64",
+                  "name": "collections_search_c940d495",
                   "options": {
                     "language": "english",
                     "weightGroups": [
                       [
                         "name"
+                      ],
+                      [
+                        "description"
                       ]
                     ]
                   },
@@ -887,6 +891,23 @@
                   ],
                   "name": "collections_products_product_id_idx_22a2b7d2",
                   "prefix": "collections_products_product_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "description"
+                  ],
+                  "name": "collections_products_search_e7ba5661",
+                  "options": {
+                    "language": "english",
+                    "weightGroups": [
+                      [
+                        "description"
+                      ]
+                    ]
+                  },
+                  "prefix": "collections_products_search",
+                  "type": "fullText",
                   "unique": false
                 }
               ],
@@ -1011,14 +1032,18 @@
                 },
                 {
                   "columns": [
-                    "name"
+                    "name",
+                    "description"
                   ],
-                  "name": "products_search_139e2a64",
+                  "name": "products_search_c940d495",
                   "options": {
                     "language": "english",
                     "weightGroups": [
                       [
                         "name"
+                      ],
+                      [
+                        "description"
                       ]
                     ]
                   },
@@ -1158,7 +1183,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9d0bd46b654047a5d62cc43aab8769e74f52908e15c0c4e6a4a1a0ee25a41f10"
+    "storageHash": "e7c6a8aa89a1dd676e758d33cc255688f1df2736c75434126d8e220542b88489"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

@@ -4,13 +4,13 @@ import styled from "styled-components"
 import { Heading } from "@/components/core/Heading"
 import { Eyebrow } from "@/components/core/Eyebrow"
 import { Paragraph } from "@/components/core/Paragraph"
-import { Product } from "@/types/Product"
+import { CollectionProduct } from "@/types/CollectionProduct"
 import { ProductList } from "./ProductList"
 import { PageFooter } from "@/components/core/PageFooter"
 
 type CollectionProps = {
     collection: CollectionType,
-    products: Product[]
+    products: CollectionProduct[]
 }
 
 export const Collection = ({ collection, products }: CollectionProps) => {

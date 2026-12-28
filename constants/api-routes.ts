@@ -13,7 +13,7 @@ export const API_ROUTES = {
     deleteBrand: (brandId: number) => `/api/v1/brands/${brandId}`,
     createProduct: "/api/v1/products",
     getProduct: (productId: number) => `/api/v1/products/${productId}`,
-    getProducts: ({ search, brand_id, collection_id, results, page }: GetProductsQuery) => `/api/v1/products?search=${search ?? ""}&brand_id=${brand_id ?? ""}&collection_id=${collection_id ?? ""}&results=${results ?? ""}&page=${page ?? ""}`,
+    getProducts: ({ search, brand_id, category_id, results, page }: GetProductsQuery) => `/api/v1/products?search=${search ?? ""}&brand_id=${brand_id ?? ""}&category_id=${category_id ?? ""}&results=${results ?? ""}&page=${page ?? ""}`,
     updateProduct: (productId: number) => `/api/v1/products/${productId}`,
     deleteProduct: (productId: number) => `/api/v1/products/${productId}`,
     createCollection: "/api/v1/collections",

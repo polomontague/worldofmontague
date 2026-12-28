@@ -5,6 +5,7 @@ import { CategoriesDAO } from "@/dao/CategoriesDAO"
 import { BrandSchemas } from "@/schemas/brands"
 import { ProductSchemas } from "@/schemas/products"
 import { CollectionSchemas } from "@/schemas/collections"
+import { CollectionProductsDAO } from "@/dao/CollectionProductsDAO"
 
 type SeedBrand = {
     name: string,
@@ -206,12 +207,13 @@ const seedCollections = async (productIds: Record<string, number>) => {
             description
         })
         const collection = await CollectionsDAO.createCollection(data)
-        await CollectionsDAO.addProducts(collection.id, products.map(({ slug, description }) => {
-            return {
-                productId: productIds[slug],
-                description
-            }
-        }))
+        for (const product of products) {
+            await CollectionProductsDAO.createCollectionProduct({
+                collection_id: collection.id,
+                product_id: productIds[product.slug],
+                description: product.description
+            })
+        }
     }
 }
 
