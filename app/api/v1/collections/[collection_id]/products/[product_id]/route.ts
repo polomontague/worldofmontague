@@ -7,6 +7,7 @@ import { Request } from "@/lib/Request"
 import { Response } from "@/lib/Response"
 import { CollectionSchemas } from "@/schemas/collections"
 import { NextRequest } from "next/server"
+import { Errors } from "@/lib/Errors"
 
 export const DELETE = async (req: NextRequest, props: {
     params: Promise<{ collection_id: string, product_id: string }>
@@ -25,6 +26,7 @@ export const DELETE = async (req: NextRequest, props: {
         return Response.ok({ product })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

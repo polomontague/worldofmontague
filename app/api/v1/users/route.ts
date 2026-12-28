@@ -6,6 +6,7 @@ import { UserSchemas } from "@/schemas/users"
 import { Response } from "@/lib/Response"
 import { HttpError } from "@/lib/HttpError"
 import { ROLES } from "@/constants/roles"
+import { Errors } from "@/lib/Errors"
 
 export const GET = async (req: NextRequest) => {
     try {
@@ -22,6 +23,7 @@ export const GET = async (req: NextRequest) => {
         return Response.ok({ users })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

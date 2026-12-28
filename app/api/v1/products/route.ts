@@ -8,6 +8,7 @@ import { Request } from "@/lib/Request"
 import { Response } from "@/lib/Response"
 import { ProductSchemas } from "@/schemas/products"
 import { NextRequest } from "next/server"
+import { Errors } from "@/lib/Errors"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -33,6 +34,7 @@ export const POST = async (req: NextRequest) => {
         return Response.created({ product })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }
@@ -53,6 +55,7 @@ export const GET = async (req: NextRequest) => {
         return Response.ok({ products })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

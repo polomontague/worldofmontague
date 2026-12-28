@@ -6,6 +6,7 @@ import { BrandsDAO } from "@/dao/BrandsDAO"
 import { NextRequest } from "next/server"
 import { Auth } from "@/lib/Auth"
 import { ROLES } from "@/constants/roles"
+import { Errors } from "@/lib/Errors"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -24,6 +25,7 @@ export const POST = async (req: NextRequest) => {
         return Response.created({ brand })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }
@@ -41,6 +43,7 @@ export const GET = async (req: NextRequest) => {
         return Response.ok({ brands })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

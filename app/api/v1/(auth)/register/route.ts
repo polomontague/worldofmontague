@@ -6,6 +6,7 @@ import { AuthSchemas } from "@/schemas/auth"
 import { NextRequest } from "next/server"
 import { Auth } from "@/lib/Auth"
 import { JWT } from "@/constants/jwt"
+import { Errors } from "@/lib/Errors"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -30,6 +31,7 @@ export const POST = async (req: NextRequest) => {
         })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

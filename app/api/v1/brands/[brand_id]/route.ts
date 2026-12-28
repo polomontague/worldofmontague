@@ -6,6 +6,7 @@ import { BrandSchemas } from "@/schemas/brands"
 import { BrandsDAO } from "@/dao/BrandsDAO"
 import { Auth } from "@/lib/Auth"
 import { ROLES } from "@/constants/roles"
+import { Errors } from "@/lib/Errors"
 
 export const GET = async (req: NextRequest, props: {
     params: Promise<{ brand_id: string }>
@@ -19,6 +20,7 @@ export const GET = async (req: NextRequest, props: {
         return Response.ok({ brand })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }
@@ -44,6 +46,7 @@ export const PUT = async (req: NextRequest, props: {
         return Response.ok({ brand })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
         
     }
@@ -63,6 +66,7 @@ export const DELETE = async (req: NextRequest, props: {
         return Response.ok({ brand })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }

@@ -7,6 +7,7 @@ import { CategoriesDAO } from "@/dao/CategoriesDAO"
 import { Auth } from "@/lib/Auth"
 import { ROLES } from "@/constants/roles"
 import { ProductsDAO } from "@/dao/ProductsDAO"
+import { Errors } from "@/lib/Errors"
 
 export const POST = async (req: NextRequest) => {
     try {
@@ -25,6 +26,7 @@ export const POST = async (req: NextRequest) => {
         return Response.created({ category })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }
@@ -42,6 +44,7 @@ export const GET = async (req: NextRequest) => {
         return Response.ok({ categories })
     } catch (err) {
         if (err instanceof HttpError) return err.response
+        Errors.handle(err)
         return Response.internalServerError()
     }
 }
