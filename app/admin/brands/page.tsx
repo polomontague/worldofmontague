@@ -1,6 +1,6 @@
 import { Brands } from "@/components/pages/Brands"
 
-export default async function BrandsPage() {
+export default function BrandsPage() {
     return (
         <Brands />
     )

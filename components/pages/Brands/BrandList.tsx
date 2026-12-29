@@ -1,7 +1,5 @@
-import { Brand } from "@/types/Brand"
 import styled from "styled-components"
-import Link from "next/link"
-import { ROUTES } from "@/constants/routes"
+import { Brand } from "@/types/Brand"
 
 type BrandListProps = {
     brands: Brand[]
@@ -10,13 +8,9 @@ type BrandListProps = {
 export const BrandList = ({ brands }: BrandListProps) => {
     return (
         <List>
-            {brands.map(({ id, slug, name, url }) => (
+            {brands.map(({ id, name }) => (
                 <ListItem key={id}>
-                    <Link
-                        href={ROUTES.brand(slug)}
-                    >
-                        {name}
-                    </Link>
+                    {name}
                 </ListItem>
             ))}
         </List>
@@ -24,7 +18,9 @@ export const BrandList = ({ brands }: BrandListProps) => {
 }
 
 const List = styled.ul`
-    
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--medium-spacing);
 `
 
 const ListItem = styled.li`

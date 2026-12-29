@@ -22,8 +22,7 @@ export const CollectionsProvider = ({ children }: ProductsProviderProps) => {
     return (
         <CollectionsContext.Provider
             value={{
-                collections,
-                setCollections
+                collections
             }}
         >
             {children}
