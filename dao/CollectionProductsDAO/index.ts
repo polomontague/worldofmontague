@@ -25,6 +25,13 @@ export const CollectionProductsDAO = {
         })
         return assembleCollectionProduct(result)
     },
+    getCollectionProductByCollectionIdAndProductId: async (collectionId: number, productId: number): Promise<CollectionProduct | undefined> => {
+        const result = await collectionProductsBaseQuery().where({
+            collection_id: collectionId,
+            product_id: productId
+        }).first()
+        return result ? assembleCollectionProduct(result) : undefined
+    },
     getCollectionProducts: async ({ search, collection_id, product_id, limit, offset }: GetCollectionProductsOptions): Promise<CollectionProduct[]> => {
         let query = collectionProductsBaseQuery()
         if (search) query = query.using.collections_products_search(websearchToTsquery(search))
