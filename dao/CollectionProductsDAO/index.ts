@@ -2,6 +2,7 @@ import { CollectionProduct } from "@/types/CollectionProduct"
 import { collectionProductsBaseQuery } from "./collectionProductsBaseQuery"
 import { assembleCollectionProduct } from "./assembleCollectionProduct"
 import { websearchToTsquery } from "@prisma/orm-postgres/target/full-text"
+import { db } from "@/prisma/db"
 
 type CollectionProductData = Omit<CollectionProduct, "product"> & {
     collection_id: number,
@@ -42,14 +43,14 @@ export const CollectionProductsDAO = {
         const results = await query.all()
         return results.map(assembleCollectionProduct)
     },
-    updateDescription: async (collectionId: number, productId: number, description: string): Promise<CollectionProduct | undefined> => {
-        const result = await collectionProductsBaseQuery().where({
+    updateDescription: async (collectionId: number, productId: number, description: string): Promise<string | undefined> => {
+        const result = await db.orm.public.CollectionsProducts.select("description").where({
             collection_id: collectionId,
             product_id: productId
         }).updateFirst({
             description
         })
-        return result ? assembleCollectionProduct(result) : undefined
+        return result ? result.description : undefined
     },
     deleteCollectionProduct: async (collectionId: number, productId: number): Promise<CollectionProduct | undefined> => {
         const result = await collectionProductsBaseQuery().where({
