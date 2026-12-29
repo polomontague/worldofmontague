@@ -20,3 +20,6 @@ export const CategorySchemas = {
         })
     }
 }
+
+export type CategoryBody = z.infer<typeof CategorySchemas.category.body>
+export type GetCategoriesQuery = Partial<z.infer<typeof CategorySchemas.categories.query>>

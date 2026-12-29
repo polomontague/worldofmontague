@@ -1,6 +1,7 @@
 import { GetBrandsQuery } from "@/schemas/brands"
 import { GetProductsQuery } from "@/schemas/products"
 import { GetCollectionsQuery } from "@/schemas/collections"
+import { GetCategoriesQuery } from "@/schemas/categories"
 
 export const API_ROUTES = {
     register: "/api/v1/register",
@@ -20,5 +21,6 @@ export const API_ROUTES = {
     getCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
     getCollections: ({ search, results, page }: GetCollectionsQuery) => `/api/v1/collections?search=${search ?? ""}&results=${results ?? ""}&page=${page ?? ""}`,
     updateCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
-    deleteCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`
+    deleteCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
+    getCategories: ({ search, results, page }: GetCategoriesQuery) => `/api/v1/categories?search=${search ?? ""}&results=${results ?? ""}&page=${page ?? ""}`
 }

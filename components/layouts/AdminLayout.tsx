@@ -4,6 +4,7 @@ import { ROUTES } from "@/constants/routes"
 import { ProductsProvider } from "@/providers/ProductsProvider"
 import { CollectionsProvider } from "@/providers/CollectionsProvider"
 import { BrandsProvider } from "@/providers/BrandsProvider"
+import { CategoriesProvider } from "@/providers/CategoryProvider"
 
 type AdminLayoutProps = {
     children: ReactNode
@@ -14,7 +15,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
         <ProductsProvider>
             <CollectionsProvider>
                 <BrandsProvider>
-                    <div>
+                    <CategoriesProvider>
                         <LinkBar
                             options={[
                                 { route: ROUTES.products, label: "Products" },
@@ -24,7 +25,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
                             ]}
                         />
                         {children}
-                    </div>
+                    </CategoriesProvider>
                 </BrandsProvider>
             </CollectionsProvider>
         </ProductsProvider>
