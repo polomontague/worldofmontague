@@ -1,7 +1,10 @@
 import { Collections } from "@/components/pages/Collections"
+import { PrivateRoute } from "@/components/core/PrivateRoute"
 
 export default function CollectionsPage() {
     return (
-        <Collections />
+        <PrivateRoute roles={[ "admin" ]}>
+            <Collections />
+        </PrivateRoute>
     )
 }

@@ -1,22 +1,30 @@
 "use client"
 import styled from "styled-components"
+import { FieldError } from "./FieldError"
+import { FieldLabel } from "./FieldLabel"
 
 type TextInputProps = {
     borderless?: boolean,
+    label: string,
     placeholder: string,
+    error?: string,
     value: string,
     onChange: (value: string) => void
 }
 
-export const TextInput = ({ borderless = false, placeholder, value, onChange }: TextInputProps) => {
+export const TextInput = ({ borderless = false, label, placeholder, error, value, onChange }: TextInputProps) => {
     return (
-        <Input
-            type="text"
-            $borderless={borderless}
-            placeholder={placeholder}
-            value={value}
-            onChange={(evt) => onChange(evt.target.value)}
-        />
+        <div>
+            <FieldLabel label={label} />
+            <Input
+                type="text"
+                $borderless={borderless}
+                placeholder={placeholder}
+                value={value}
+                onChange={(evt) => onChange(evt.target.value)}
+            />
+            {error ? <FieldError message={error} /> : null}
+        </div>
     )
 }
 

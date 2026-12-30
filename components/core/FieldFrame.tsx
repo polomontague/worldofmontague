@@ -5,13 +5,6 @@ type FieldFrameProps = {
     children: ReactNode
 }
 
-const Frame = styled.div`
-    display: -webkit-flex;
-    display: flex;
-    flex-direction: column;
-    gap: var(--small-spacing);
-`
-
 export const FieldFrame = ({ children }: FieldFrameProps) => {
     return (
         <Frame>
@@ -19,3 +12,10 @@ export const FieldFrame = ({ children }: FieldFrameProps) => {
         </Frame>
     )
 }
+
+const Frame = styled.div`
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    gap: var(--medium-spacing);
+`

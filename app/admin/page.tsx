@@ -1,7 +1,11 @@
-export default function Page() {
+import { PrivateRoute } from "@/components/core/PrivateRoute"
+
+export default function AdminPage() {
     return (
-        <div>
-            Admin Page
-        </div>
+        <PrivateRoute roles={[ "admin" ]}>
+            <div>
+                Admin Page
+            </div>
+        </PrivateRoute>
     )
 }

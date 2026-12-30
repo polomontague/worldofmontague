@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server"
+import { NextRequest, connection } from "next/server"
 import jwt, { JwtPayload } from "jsonwebtoken"
 import { UsersDAO } from "@/dao/UsersDAO"
 import bcrypt from "bcrypt"
@@ -42,14 +42,17 @@ export const Auth = {
             throw new HttpError(Response.unauthorized())
         }
     },
-    authorize: (user: User | undefined) => {
-        if (!user) throw new HttpError(Response.unauthorized())
-    },
     getUser: async () => {
         const cookiesStore = await cookies()
         const token = cookiesStore.get("token")
         if (!token) return undefined
-        const decode = jwt.verify(token.value, process.env.JWT_SECRET ?? "") as JwtPayload
+        await connection()
+        let decode: JwtPayload
+        try {
+            decode = jwt.verify(token.value, process.env.JWT_SECRET ?? "") as JwtPayload
+        } catch (err) {
+            return undefined
+        }
         const user = await UsersDAO.getUserById(decode.id)
         return user
     }

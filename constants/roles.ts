@@ -1,3 +1,6 @@
-import { db } from "@/prisma/db"
+import type { Role } from "@/types/User"
 
-export const ROLES = db.enums.public.Role.members
+export const ROLES = {
+    user: "user",
+    admin: "admin"
+} as const satisfies { [R in Role]: R }

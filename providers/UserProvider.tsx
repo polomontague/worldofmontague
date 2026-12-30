@@ -1,33 +1,19 @@
 "use client"
 import { UserContext } from "@/contexts/UserContext"
-import { useCookies } from "react-cookie"
-import { useEffect, useState, ReactNode } from "react"
+import { useState, ReactNode } from "react"
 import { User } from "@/types/User"
-import { AuthService } from "@/services/auth"
 
 type UserProviderProps = {
+    initialUser: User | undefined,
     children: ReactNode
 }
 
-export const UserProvider = (props: UserProviderProps) => {
-    const [user, setUser] = useState<User | undefined>()
-    const [cookies] = useCookies()
-
-    useEffect(() => {
-        if (cookies.token) {
-            AuthService.me().then(body => {
-                if (body.success) {
-                    setUser(body.data.user)
-                }
-            })
-        } else {
-            setUser(undefined)
-        }
-    }, [cookies.token])
+export const UserProvider = ({ initialUser, children }: UserProviderProps) => {
+    const [user, setUser] = useState<User | undefined>(initialUser)
 
     return (
         <UserContext.Provider value={{ user, setUser }}>
-            {props.children}
+            {children}
         </UserContext.Provider>
     )
 }

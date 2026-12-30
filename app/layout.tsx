@@ -4,9 +4,10 @@ import "./globals.css"
 import type { Metadata } from "next"
 import { NavigationFrame } from "../components/NavigationFrame"
 import { StyledComponentsRegistry } from "../components/StyledComponentsRegistry"
-import { UserProvider } from "@/providers/UserProvider"
+import { UserLoader } from "../components/UserLoader"
 import { CookiesProvider } from "@/providers/CookiesProvider"
 import { DM_Serif_Display, Inter } from "next/font/google"
+import { Suspense } from "react"
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -34,11 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		<body>
 			<StyledComponentsRegistry>
 				<CookiesProvider>
-					<UserProvider>
-						<NavigationFrame>
-							{children}
-						</NavigationFrame>
-					</UserProvider>
+					<Suspense fallback={null}>
+						<UserLoader>
+							<NavigationFrame>
+								{children}
+							</NavigationFrame>
+						</UserLoader>
+					</Suspense>
 				</CookiesProvider>
 			</StyledComponentsRegistry>
 		</body>

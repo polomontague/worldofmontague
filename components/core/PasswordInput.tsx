@@ -1,32 +1,40 @@
 "use client"
 import styled from "styled-components"
 import { useState } from "react"
+import { FieldLabel } from "./FieldLabel"
+import { FieldError } from "./FieldError"
 
 type PasswordInputProps = {
     borderless?: boolean,
+    label: string,
     placeholder: string,
+    error?: string,
     value: string,
     onChange: (value: string) => void
 }
 
-export const PasswordInput = ({ borderless = false, placeholder, value, onChange }: PasswordInputProps) => {
+export const PasswordInput = ({ borderless = false, label, placeholder, error, value, onChange }: PasswordInputProps) => {
     const [showing, setShowing] = useState(false)
 
     return (
-        <Background $borderless={borderless}>
-            <Input
-                type={showing ? "text" : "password"}
-                placeholder={placeholder}
-                value={value}
-                onChange={(evt) => onChange(evt.target.value)}
-            />
-            <Button
-                type="button"
-                onClick={() => setShowing(!showing)}
-            >
-                {showing ? "Hide" : "Show"}
-            </Button>
-        </Background>
+        <div>
+            <FieldLabel label={label} />
+            <Background $borderless={borderless}>
+                <Input
+                    type={showing ? "text" : "password"}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={(evt) => onChange(evt.target.value)}
+                />
+                <Button
+                    type="button"
+                    onClick={() => setShowing(!showing)}
+                >
+                    {showing ? "Hide" : "Show"}
+                </Button>
+            </Background>
+            {error ? <FieldError message={error} /> : null}
+        </div>
     )
 }
 
