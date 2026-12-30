@@ -1,20 +1,9 @@
-import { AuthFrame } from "@/components/AuthFrame"
-import { ROUTES } from "@/constants/routes"
-import { ReactNode } from "react"
+import { Auth } from "@/components/layouts/Auth"
 
-type AuthLayoutProps = {
-    children: ReactNode
-}
-
-export default function AuthLayout({ children }: AuthLayoutProps) {
+export default function AuthLayout({ children }: LayoutProps<"/">) {
     return (
-        <AuthFrame
-            options={[
-                { route: ROUTES.login, label: "Login" },
-                { route: ROUTES.register, label: "Join" }
-            ]}
-        >
+        <Auth>
             {children}
-        </AuthFrame>
+        </Auth>
     )
 }

@@ -73,13 +73,13 @@ export const RegisterForm = () => {
         <Form onSubmit={handleSubmit}>
             <FieldFrame>
                 <FieldGroup label="Name">
-                    <TextInput borderless placeholder="First Name..." value={firstName} onChange={setFirstName} />
-                    <TextInput borderless placeholder="Last Name..." value={lastName} onChange={setLastName} />
+                    <TextInput borderless label="First Name" placeholder="First Name..." value={firstName} onChange={setFirstName} />
+                    <TextInput borderless label="Last Name" placeholder="Last Name..." value={lastName} onChange={setLastName} />
                 </FieldGroup>
-                <TextInput placeholder="Email..." value={email} onChange={setEmail} />
+                <TextInput placeholder="Email..." label="Email Address" value={email} onChange={setEmail} />
                 <FieldGroup label="Password">
-                    <PasswordInput borderless placeholder="Password..." value={password} onChange={setPassword} />
-                    <PasswordInput borderless placeholder="Confirm Password..." value={confirmPassword} onChange={setConfirmPassword} />
+                    <PasswordInput borderless label="Create Password" placeholder="Password..." value={password} onChange={setPassword} />
+                    <PasswordInput borderless label="Confirm Password" placeholder="Confirm Password..." value={confirmPassword} onChange={setConfirmPassword} />
                 </FieldGroup>
                 <Button label="Join" disabled={submitDisabled} loading={loading} />
             </FieldFrame>

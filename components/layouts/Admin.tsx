@@ -6,11 +6,11 @@ import { CollectionsProvider } from "@/providers/CollectionsProvider"
 import { BrandsProvider } from "@/providers/BrandsProvider"
 import { CategoriesProvider } from "@/providers/CategoryProvider"
 
-type AdminLayoutProps = {
+type AdminProps = {
     children: ReactNode
 }
 
-export const AdminLayout = ({ children }: AdminLayoutProps) => {
+export const Admin = ({ children }: AdminProps) => {
     return (
         <ProductsProvider>
             <CollectionsProvider>

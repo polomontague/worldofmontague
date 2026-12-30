@@ -1,14 +1,9 @@
-import { AdminLayout } from "@/components/layouts/AdminLayout"
-import { ReactNode } from "react"
+import { Admin } from "@/components/layouts/Admin"
 
-type LayoutProps = {
-    children: ReactNode
-}
-
-export default function Layout({ children }: LayoutProps) {
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     return (
-        <AdminLayout>
+        <Admin>
             {children}
-        </AdminLayout>
+        </Admin>
     )
 }
