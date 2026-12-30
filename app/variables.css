@@ -16,7 +16,7 @@
 :root{
 	/* Colors */
 	--black: #000000;
-	--black-translucent: rgba(0, 0, 0, 0.9);
+	--translucent-black: rgba(0, 0, 0, 0.9);
 	--very-dark-grey: #111111;
 	--dark-grey: #222222;
 	--grey: #777777;
@@ -54,6 +54,8 @@
 	--spinner-size: 18px;
     --main-navigation-button-height: 65px;
 	--header-height: 110px;
+	--modal-width: 800px;
+	--modal-height: 650px;
 
 	/* Misc */
 	--blur: 12px;

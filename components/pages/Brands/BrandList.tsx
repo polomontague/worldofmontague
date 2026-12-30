@@ -2,15 +2,17 @@ import styled from "styled-components"
 import { Brand } from "@/types/Brand"
 
 type BrandListProps = {
-    brands: Brand[]
+    brands: Brand[],
+    onRequestEdit: (brand: Brand) => void
 }
 
-export const BrandList = ({ brands }: BrandListProps) => {
+export const BrandList = ({ brands, onRequestEdit }: BrandListProps) => {
     return (
         <List>
-            {brands.map(({ id, name }) => (
-                <ListItem key={id}>
-                    {name}
+            {brands.map(brand => (
+                <ListItem key={brand.id}>
+                    {brand.name}<br />
+                    <button onClick={() => onRequestEdit(brand)}>Edit</button>
                 </ListItem>
             ))}
         </List>

@@ -19,10 +19,23 @@ export const BrandsProvider = ({ children }: BrandsProviderProps) => {
         })
     }, [])
 
+    const addBrand = (brand: Brand) => {
+        setBrands([ ...brands, brand ])
+    }
+
+    const replaceBrand = (brand: Brand) => {
+        const newBrands = [ ...brands ]
+        const index = newBrands.findIndex(({ id }) => id === brand.id)
+        newBrands[index] = brand
+        setBrands(newBrands)
+    }
+
     return (
         <BrandsContext.Provider
             value={{
-                brands
+                brands,
+                addBrand,
+                replaceBrand
             }}
         >
             {children}
