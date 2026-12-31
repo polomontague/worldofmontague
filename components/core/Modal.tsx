@@ -22,7 +22,7 @@ export const Modal = ({ heading, open, onRequestClose, children }: ModalProps) =
                 </Header>
                 <ScrollContainer>
                     <ContentContainer>
-                        {children}
+                        {open ? children : null}
                     </ContentContainer>
                 </ScrollContainer>
             </Window>

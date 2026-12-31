@@ -1,19 +1,11 @@
 "use client"
-import { useState, useContext, useEffect } from "react"
-import Form from "../core/Form"
+import { useContext } from "react"
+import { Form } from "../core/Form"
 import { TextInput } from "../core/TextInput"
-import { FieldFrame } from "../core/FieldFrame"
-import { Button } from "../core/Button"
 import { Validation } from "@/lib/Validation"
 import { BrandsService } from "@/services/brands"
 import { BrandsContext } from "@/contexts/BrandsContext"
-import { FormError } from "../core/FormError"
 import { Brand } from "@/types/Brand"
-
-type FieldErrors = {
-    name?: string,
-    url?: string
-}
 
 type Create = {
     action: "create",
@@ -29,75 +21,36 @@ type Update = {
 type BrandFormProps = Create | Update
 
 export const BrandForm = (props: BrandFormProps) => {
-    const [name, setName] = useState("")
-    const [url, setUrl] = useState("")
-    const [loading, setLoading] = useState(false)
-    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
-    const [formError, setFormError] = useState("")
     const { addBrand, replaceBrand } = useContext(BrandsContext)
-
-    useEffect(() => {
-        if (props.action === "update") {
-            setName(props.brand.name)
-            setUrl(props.brand.url)
-        }
-    }, [props.action === "update" ? props.brand : null])
-
-    const validate = (): FieldErrors => ({
-        name: !name ? "Name is required" : undefined,
-        url: !Validation.url(url) ? "Invalid URL" : undefined
-    })
-
-    const handleSubmit = () => {
-        setFormError("")
-        const errors = validate()
-        setFieldErrors(errors)
-        if (errors.name || errors.url) return
-        setLoading(true)
-        if (props.action === "create") {
-            BrandsService.createBrand({
-                name,
-                url
-            }).then(body => {
-                setLoading(false)
-                if (body.success) {
-                    clear()
-                    addBrand(body.data.brand)
-                    props.onSuccess()
-                } else {
-                    setFormError(body.error.message)
-                }
-            })
-        }
-        if (props.action === "update") {
-            BrandsService.updateBrand(props.brand.id, {
-                name,
-                url
-            }).then(body => {
-                setLoading(false)
-                if (body.success) {
-                    replaceBrand(body.data.brand)
-                    props.onSuccess()
-                } else {
-                    setFormError(body.error.message)
-                }
-            })
-        }
-    }
-
-    const clear = () => {
-        setName("")
-        setUrl("")
-    }
+    const updating = props.action === "update"
 
     return (
-        <Form onSubmit={handleSubmit}>
-            <FieldFrame>
-                {formError ? <FormError message={formError} /> : null}
-                <TextInput label="Name" placeholder="The Brand Name" error={fieldErrors.name} value={name} onChange={setName} />
-                <TextInput label="Link" placeholder="The Homepage Link" error={fieldErrors.url} value={url} onChange={setUrl} />
-                <Button disabled={loading} label={props.action === "create" ? "Add Brand" : "Update Brand"} />
-            </FieldFrame>
+        <Form
+            initialValues={{
+                name: updating ? props.brand.name : "",
+                url: updating ? props.brand.url : ""
+            }}
+            submitLabel={updating ? "Update Brand" : "Add Brand"}
+            validate={({ name, url }) => ({
+                name: !name ? "Name is required" : undefined,
+                url: !Validation.url(url) ? "Invalid URL" : undefined
+            })}
+            onSubmit={(values) => updating ? BrandsService.updateBrand(props.brand.id, values) : BrandsService.createBrand(values)}
+            onSuccess={({ brand }) => {
+                if (updating) {
+                    replaceBrand(brand)
+                } else {
+                    addBrand(brand)
+                }
+                props.onSuccess()
+            }}
+        >
+            {(field) => (
+                <>
+                    <TextInput label="Name" placeholder="The Brand Name" {...field("name")} />
+                    <TextInput label="Link" placeholder="The Homepage Link" {...field("url")} />
+                </>
+            )}
         </Form>
     )
 }

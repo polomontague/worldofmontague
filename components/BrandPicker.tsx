@@ -1,15 +1,17 @@
 "use client"
 import styled from "styled-components"
 import { useState, useEffect } from "react"
+import { FieldError } from "./core/FieldError"
 import { BrandsService } from "@/services/brands"
 import { Brand } from "@/types/Brand"
 
 type BrandPickerProps = {
+    error?: string,
     value: number,
     onChange: (value: number) => void
 }
 
-export const BrandPicker = ({ value, onChange }: BrandPickerProps) => {
+export const BrandPicker = ({ error, value, onChange }: BrandPickerProps) => {
     const [search, setSearch] = useState("")
     const [brands, setBrands] = useState<Brand[]>([])
 
@@ -22,22 +24,25 @@ export const BrandPicker = ({ value, onChange }: BrandPickerProps) => {
     }, [search])
     
     return (
-        <Background>
-            <SearchInput placeholder="Search" value={search} onChange={(evt) => setSearch(evt.target.value)} />
-            <List>
-                {brands.map(({ id, name }) => (
-                    <ListItem key={id}>
-                        <Option
-                            type="button"
-                            $selected={id === value}
-                            onClick={() => onChange(id)}
-                        >
-                            {name}
-                        </Option>
-                    </ListItem>
-                ))}
-            </List>
-        </Background>
+        <div>
+            <Background>
+                <SearchInput placeholder="Search" value={search} onChange={(evt) => setSearch(evt.target.value)} />
+                <List>
+                    {brands.map(({ id, name }) => (
+                        <ListItem key={id}>
+                            <Option
+                                type="button"
+                                $selected={id === value}
+                                onClick={() => onChange(id)}
+                            >
+                                {name}
+                            </Option>
+                        </ListItem>
+                    ))}
+                </List>
+            </Background>
+            {error ? <FieldError message={error} /> : null}
+        </div>
     )
 }
 
