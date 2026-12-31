@@ -19,10 +19,23 @@ export const ProductsProvider = ({ children }: ProductsProviderProps) => {
         })
     }, [])
 
+    const addProduct = (product: Product) => {
+        setProducts([ ...products, product ])
+    }
+
+    const replaceProduct = (product: Product) => {
+        const newProducts = [ ...products ]
+        const index = newProducts.findIndex(({ id }) => id === product.id)
+        newProducts[index] = product
+        setProducts(newProducts)
+    }
+
     return (
         <ProductsContext.Provider
             value={{
-                products
+                products,
+                addProduct,
+                replaceProduct
             }}
         >
             {children}

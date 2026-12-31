@@ -25,8 +25,10 @@
 }
 
 :where(input, button, textarea, select) {
+  background-color: transparent;
   font: inherit;
   color: inherit;
+  border: none;
   outline: none;
 }
 
@@ -39,7 +41,13 @@
 }
 
 :where(textarea) {
-  resize: vertical;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
 }
 
 :where(h1, h2, h3, h4, h5, h6, p, li, figcaption) {

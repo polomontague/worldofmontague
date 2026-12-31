@@ -3,7 +3,11 @@ import { createContext } from "react"
 import { Product } from "@/types/Product"
 
 export const ProductsContext = createContext<{
-    products: Product[]
+    products: Product[],
+    addProduct: (product: Product) => void,
+    replaceProduct: (product: Product) => void
 }>({
-    products: []
+    products: [],
+    addProduct: () => {},
+    replaceProduct: () => {}
 })
