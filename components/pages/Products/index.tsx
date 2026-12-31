@@ -14,7 +14,7 @@ export const Products = () => {
             <button onClick={() => setAddModalOpen(true)}>Add Product</button>
             <ProductList products={products} />
             <Modal heading="Add Product" open={addModalOpen} onRequestClose={() => setAddModalOpen(false)}>
-                <ProductForm />
+                <ProductForm action="create" onSuccess={() => setAddModalOpen(false)} />
             </Modal>
         </div>
     )

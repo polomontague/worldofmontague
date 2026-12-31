@@ -127,13 +127,13 @@ export const ProductForm = (props: ProductFormProps) => {
         <Form onSubmit={handleSubmit}>
             <FieldFrame>
                 {formError ? <FormError message={formError} /> : null}
-                <TextInput label="Name" placeholder="The Brand Name" error={fieldErrors.name} value={name} onChange={setName} />
+                <TextInput label="Name" placeholder="The Product Name" error={fieldErrors.name} value={name} onChange={setName} />
                 <BrandPicker value={brandId} onChange={setBrandId} />
                 <CategoryPicker value={categoryId} onChange={setCategoryId} />
                 <Textarea label="Description" placeholder="Why does this product fit into World of Montague?" error={fieldErrors.description} value={description} onChange={setDescription} />
                 <ImagePicker label="Image" error={fieldErrors.imageUrl} value={imageUrl} onChange={setImageUrl} />
                 <TextInput label="Link" placeholder="The Homepage Link" error={fieldErrors.url} value={url} onChange={setUrl} />
-                <Button disabled={loading} label={props.action === "create" ? "Add Brand" : "Update Brand"} />
+                <Button disabled={loading} label={props.action === "create" ? "Add Product" : "Update Product"} />
             </FieldFrame>
         </Form>
     )
