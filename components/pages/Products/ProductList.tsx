@@ -3,15 +3,17 @@ import styled from "styled-components"
 import { Image } from "@/components/core/Image"
 
 type ProductListProps = {
-    products: Product[]
+    products: Product[],
+    onRequestEdit: (product: Product) => void
 }
 
-export const ProductList = ({ products }: ProductListProps) => {
+export const ProductList = ({ products, onRequestEdit }: ProductListProps) => {
     return (
         <List>
-            {products.map(({ id, image_url }) => (
-                <ListItem key={id}>
-                    <Image url={image_url} ratio="square" />
+            {products.map((product) => (
+                <ListItem key={product.id}>
+                    <Image url={product.image_url} ratio="square" />
+                    <button onClick={() => onRequestEdit(product)}>Edit</button>
                 </ListItem>
             ))}
         </List>
