@@ -33,10 +33,11 @@ export const POST = async (req: NextRequest) => {
 
 export const GET = async (req: NextRequest) => {
     try {
-        const { search, results, page } = Request.query(req, CategorySchemas.categories.query)
+        const { search, leaves, results, page } = Request.query(req, CategorySchemas.categories.query)
 
         const categories = await CategoriesDAO.getCategories({
             search,
+            leaves,
             limit: results,
             offset: (page - 1) * results
         })
