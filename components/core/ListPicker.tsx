@@ -11,7 +11,7 @@ type Option<Value> = {
 type ListPickerProps<Value> = {
     onSearchChange: (search: string) => Promise<Option<Value>[]>,
     error?: string,
-    value: Value,
+    value: Value | Value[],
     onChange: (value: Value) => void
 }
 
@@ -40,7 +40,7 @@ export const ListPicker = <Value extends number | string>({ onSearchChange, erro
                         <ListItem key={option.value}>
                             <Option
                                 type="button"
-                                $selected={option.value === value}
+                                $selected={Array.isArray(value) ? value.includes(option.value) : option.value === value}
                                 onClick={() => onChange(option.value)}
                             >
                                 {option.label}

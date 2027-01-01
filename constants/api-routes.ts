@@ -2,6 +2,7 @@ import { GetBrandsQuery } from "@/schemas/brands"
 import { GetProductsQuery } from "@/schemas/products"
 import { GetCollectionsQuery } from "@/schemas/collections"
 import { GetCategoriesQuery } from "@/schemas/categories"
+import { GetCollectionProductsQuery } from "@/schemas/collectionProducts"
 
 export const API_ROUTES = {
     register: "/api/v1/register",
@@ -25,6 +26,10 @@ export const API_ROUTES = {
     getCollections: (options: GetCollectionsQuery) => `/api/v1/collections${query(options)}`,
     updateCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
     deleteCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
+    createCollectionProduct: (collectionId: number) => `/api/v1/collections/${collectionId}/products`,
+    getCollectionProducts: (collectionId: number, options: GetCollectionProductsQuery) => `/api/v1/collections/${collectionId}/products${query(options)}`,
+    updateCollectionProductDescription: (collectionId: number, productId: number) => `/api/v1/collections/${collectionId}/products/${productId}/description`,
+    deleteCollectionProduct: (collectionId: number, productId: number) => `/api/v1/collections/${collectionId}/products/${productId}`,
     createCategory: "/api/v1/categories",
     updateCategory: (categoryId: number) => `/api/v1/categories/${categoryId}`,
     getCategories: (options: GetCategoriesQuery) => `/api/v1/categories${query(options)}`

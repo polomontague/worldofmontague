@@ -19,10 +19,20 @@ export const CollectionsProvider = ({ children }: ProductsProviderProps) => {
         })
     }, [])
 
+    const addCollection = (collection: Collection) => {
+        setCollections(current => [ ...current, collection ])
+    }
+
+    const replaceCollection = (collection: Collection) => {
+        setCollections(current => current.map(existing => existing.id === collection.id ? collection : existing))
+    }
+
     return (
         <CollectionsContext.Provider
             value={{
-                collections
+                collections,
+                addCollection,
+                replaceCollection
             }}
         >
             {children}

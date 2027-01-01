@@ -3,15 +3,18 @@ import { Collection } from "@/types/Collection"
 import { Image } from "@/components/core/Image"
 
 type CollectionListProps = {
-    collections: Collection[]
+    collections: Collection[],
+    onRequestEdit: (collection: Collection) => void
 }
 
-export const CollectionList = ({ collections }: CollectionListProps) => {
+export const CollectionList = ({ collections, onRequestEdit }: CollectionListProps) => {
     return (
         <List>
-            {collections.map(({ id, image_url }) => (
-                <ListItem key={id}>
-                    <Image url={image_url ?? ""} ratio="square" />
+            {collections.map((collection) => (
+                <ListItem key={collection.id}>
+                    <Image url={collection.image_url ?? ""} ratio="square" />
+                    {collection.name}<br />
+                    <button onClick={() => onRequestEdit(collection)}>Edit</button>
                 </ListItem>
             ))}
         </List>

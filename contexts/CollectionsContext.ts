@@ -3,7 +3,11 @@ import { createContext } from "react"
 import { Collection } from "@/types/Collection"
 
 export const CollectionsContext = createContext<{
-    collections: Collection[]
+    collections: Collection[],
+    addCollection: (collection: Collection) => void,
+    replaceCollection: (collection: Collection) => void
 }>({
-    collections: []
+    collections: [],
+    addCollection: () => {},
+    replaceCollection: () => {}
 })

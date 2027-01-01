@@ -22,3 +22,6 @@ export const CollectionProductSchemas = {
         })
     }
 }
+
+export type CollectionProductBody = z.infer<typeof CollectionProductSchemas.body>
+export type GetCollectionProductsQuery = Partial<z.infer<typeof CollectionProductSchemas.query>>
