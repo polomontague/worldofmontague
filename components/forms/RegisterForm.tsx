@@ -3,7 +3,6 @@ import { useContext } from "react"
 import { Form } from "../core/Form"
 import { TextInput } from "../core/TextInput"
 import { PasswordInput } from "../core/PasswordInput"
-import { FieldGroup } from "../core/FieldGroup"
 import { Validation } from "@/lib/Validation"
 import { AuthService } from "@/services/auth"
 import { UserContext } from "@/contexts/UserContext"
@@ -24,8 +23,8 @@ export const RegisterForm = () => {
             }}
             submitLabel="Join"
             validate={(values) => ({
-                firstname: !values.firstName ? "First name is required" : undefined,
-                lastNme: !values.lastName ? "Last name is required" : undefined,
+                firstName: !values.firstName ? "First name is required" : undefined,
+                lastName: !values.lastName ? "Last name is required" : undefined,
                 email: !Validation.email(values.email) ? "Invalid email" : undefined,
                 password: !Validation.password(values.password) ? "Invalid password" : undefined,
                 confirmPassword: values.password !== values.confirmPassword ? "Passwords do not match" : undefined
@@ -51,15 +50,11 @@ export const RegisterForm = () => {
         >
             {(field) => (
                 <>
-                    <FieldGroup label="Name">
-                        <TextInput label="First Name" placeholder="First Name..." {...field("firstName")} />
-                        <TextInput label="Last Name" placeholder="Last Name..." {...field("lastName")} />
-                    </FieldGroup>
+                    <TextInput label="First Name" placeholder="First Name..." {...field("firstName")} />
+                    <TextInput label="Last Name" placeholder="Last Name..." {...field("lastName")} />
                     <TextInput placeholder="Email..." label="Email Address" {...field("email")} />
-                    <FieldGroup label="Password">
-                        <PasswordInput borderless label="Create Password" placeholder="Password..." {...field("password")} />
-                        <PasswordInput borderless label="Confirm Password" placeholder="Confirm Password..." {...field("confirmPassword")} />
-                    </FieldGroup>
+                    <PasswordInput borderless label="Create Password" placeholder="Password..." {...field("password")} />
+                    <PasswordInput borderless label="Confirm Password" placeholder="Confirm Password..." {...field("confirmPassword")} />
                 </>
             )}
         </Form>

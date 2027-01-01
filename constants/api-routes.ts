@@ -7,6 +7,7 @@ export const API_ROUTES = {
     register: "/api/v1/register",
     login: "/api/v1/login",
     me: "/api/v1/me",
+    updateUserName: (userId: number) => `/api/v1/users/${userId}/name`,
     createBrand: "/api/v1/brands",
     getBrands: (options: GetBrandsQuery) => `/api/v1/brands${query(options)}`,
     getBrand: (brandId: number) => `/api/v1/brands/${brandId}`,

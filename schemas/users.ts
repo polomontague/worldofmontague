@@ -34,3 +34,5 @@ export const UserSchemas = {
         })
     }
 }
+
+export type UserNameBody = z.infer<typeof UserSchemas.user.name.body>
