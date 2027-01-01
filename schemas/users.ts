@@ -21,8 +21,8 @@ export const UserSchemas = {
         },
         password: {
             body: z.object({
-                current_password: z.string("current_password must be a string").trim().refine(value => Validation.password(value), "current_password must be a valid password"),
-                new_password: z.string("new_password must be a string").trim().refine(value => Validation.password(value), "new_password must be a valid password")
+                current_password: z.string("current_password must be a string").refine(value => Validation.password(value), "current_password must be a valid password"),
+                new_password: z.string("new_password must be a string").refine(value => Validation.password(value), "new_password must be a valid password")
             })
         }
     },
@@ -36,3 +36,5 @@ export const UserSchemas = {
 }
 
 export type UserNameBody = z.infer<typeof UserSchemas.user.name.body>
+export type UserEmailBody = z.infer<typeof UserSchemas.user.email.body>
+export type UserPasswordBody = z.infer<typeof UserSchemas.user.password.body>

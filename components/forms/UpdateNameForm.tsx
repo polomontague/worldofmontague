@@ -4,15 +4,15 @@ import { Form } from "../core/Form"
 import { TextInput } from "../core/TextInput"
 import { UsersService } from "@/services/users"
 import { UserContext } from "@/contexts/UserContext"
-import { User } from "@/types/User"
 
 type UpdateNameFormProps = {
-    user: User,
     onSuccess: () => void
 }
 
-export const UpdateNameForm = ({ user, onSuccess }: UpdateNameFormProps) => {
-    const { setUser } = useContext(UserContext)
+export const UpdateNameForm = ({ onSuccess }: UpdateNameFormProps) => {
+    const { user, setUser } = useContext(UserContext)
+
+    if (!user) return
 
     return (
         <Form
