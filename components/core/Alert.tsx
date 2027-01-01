@@ -32,7 +32,7 @@ const Overlay = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--black-translucent);
+    background-color: var(--translucent-black);
     backdrop-filter: blur(var(--blur));
     position: fixed;
     left: 0;
