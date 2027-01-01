@@ -16,24 +16,24 @@ export const RegisterForm = () => {
     return (
         <Form
             initialValues={{
-                "name.first": "",
-                "name.last": "",
+                firstName: "",
+                lastName: "",
                 email: "",
                 password: "",
                 confirmPassword: ""
             }}
             submitLabel="Join"
             validate={(values) => ({
-                "name.first": !values["name.first"] ? "First name is required" : undefined,
-                "name.last": !values["name.last"] ? "Last name is required" : undefined,
+                firstname: !values.firstName ? "First name is required" : undefined,
+                lastNme: !values.lastName ? "Last name is required" : undefined,
                 email: !Validation.email(values.email) ? "Invalid email" : undefined,
                 password: !Validation.password(values.password) ? "Invalid password" : undefined,
                 confirmPassword: values.password !== values.confirmPassword ? "Passwords do not match" : undefined
             })}
             onSubmit={(values) => AuthService.register({
                 name: {
-                    first: values["name.first"],
-                    last: values["name.last"]
+                    first: values.firstName,
+                    last: values.lastName
                 },
                 email: values.email,
                 password: values.password
@@ -52,8 +52,8 @@ export const RegisterForm = () => {
             {(field) => (
                 <>
                     <FieldGroup label="Name">
-                        <TextInput label="First Name" placeholder="First Name..." {...field("name.first")} />
-                        <TextInput label="Last Name" placeholder="Last Name..." {...field("name.last")} />
+                        <TextInput label="First Name" placeholder="First Name..." {...field("firstName")} />
+                        <TextInput label="Last Name" placeholder="Last Name..." {...field("lastName")} />
                     </FieldGroup>
                     <TextInput placeholder="Email..." label="Email Address" {...field("email")} />
                     <FieldGroup label="Password">
