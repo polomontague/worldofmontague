@@ -19,10 +19,23 @@ export const CategoriesProvider = ({ children }: CategoriesProviderProps) => {
         })
     }, [])
 
+    const addCategory = (category: Category) => {
+        setCategories([ ...categories, category ])
+    }
+
+    const replaceCategory = (category: Category) => {
+        const newCategories = [ ...categories ]
+        const index = newCategories.findIndex(({ id }) => id === category.id)
+        newCategories[index] = category
+        setCategories(newCategories)
+    }
+
     return (
         <CategoriesContext.Provider
             value={{
-                categories
+                categories,
+                addCategory,
+                replaceCategory
             }}
         >
             {children}

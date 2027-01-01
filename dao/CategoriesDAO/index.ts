@@ -39,12 +39,22 @@ export const CategoriesDAO = {
         const results = await query.all()
         return results.map(assembleCategory)
     },
+    isDescendant: async (categoryId: number, ancestorId: number): Promise<boolean> => {
+        const visited = new Set<number>()
+        let category = await CategoriesDAO.getCategoryById(categoryId)
+        while (category?.parent_id && !visited.has(category.id)) {
+            if (category.parent_id === ancestorId) return true
+            visited.add(category.id)
+            category = await CategoriesDAO.getCategoryById(category.parent_id)
+        }
+        return false
+    },
     updateCategory: async (categoryId: number, { name, parent_id }: CategoryData): Promise<Category | undefined> => {
         const result = await categoriesBaseQuery().where({
             id: categoryId
         }).updateFirst({
             name,
-            parent_id
+            parent_id: parent_id ?? null
         })
         return result ? assembleCategory(result) : undefined
     },

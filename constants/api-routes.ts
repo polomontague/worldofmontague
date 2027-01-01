@@ -25,6 +25,8 @@ export const API_ROUTES = {
     getCollections: (options: GetCollectionsQuery) => `/api/v1/collections${query(options)}`,
     updateCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
     deleteCollection: (collectionId: number) => `/api/v1/collections/${collectionId}`,
+    createCategory: "/api/v1/categories",
+    updateCategory: (categoryId: number) => `/api/v1/categories/${categoryId}`,
     getCategories: (options: GetCategoriesQuery) => `/api/v1/categories${query(options)}`
 }
 

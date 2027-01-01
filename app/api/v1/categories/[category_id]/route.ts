@@ -42,6 +42,9 @@ export const PUT = async (req: NextRequest, props: {
         const existingCategory = existingCategories.length ? existingCategories[0] : undefined
         if (existingCategory && existingCategory.id !== category_id) return Response.alreadyExists()
         if (parent_id && !await CategoriesDAO.getCategoryById(parent_id)) return Response.relatedNotFound()
+        if (parent_id && await CategoriesDAO.isDescendant(parent_id, category_id)) return Response.validationError({
+            parent_id: "parent_id must not be a descendant of category_id"
+        })
         if (parent_id && (await ProductsDAO.getProducts({ category_id: parent_id })).length) return Response.relatedHasChildren()
 
         const category = await CategoriesDAO.updateCategory(category_id, {

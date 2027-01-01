@@ -2,16 +2,18 @@ import styled from "styled-components"
 import { Category } from "@/types/Category"
 
 type CategoryListProps = {
-    categories: Category[]
+    categories: Category[],
+    onRequestEdit: (category: Category) => void
 }
 
-export const CategoryList = ({ categories }: CategoryListProps) => {
+export const CategoryList = ({ categories, onRequestEdit }: CategoryListProps) => {
     return (
         <List>
-            {categories.map(({ id, name, parent_id }) => (
-                <ListItem key={id}>
-                    {name}<br />
-                    Parent ID: #{parent_id}
+            {categories.map((category) => (
+                <ListItem key={category.id}>
+                    {category.name}<br />
+                    Parent ID: #{category.parent_id}<br />
+                    <button onClick={() => onRequestEdit(category)}>Edit</button>
                 </ListItem>
             ))}
         </List>
@@ -19,7 +21,9 @@ export const CategoryList = ({ categories }: CategoryListProps) => {
 }
 
 const List = styled.ul`
-    
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--medium-spacing);
 `
 
 const ListItem = styled.li`
